@@ -1,20 +1,11 @@
 'use client';
 
-import { useEffect, useState } from 'react';
 import Image from 'next/image';
 import RevealSection from '../RevealSection';
+import { useProfilePhoto } from '../../hooks/useProfilePhoto';
 
 export default function About() {
-  const [profilePhoto, setProfilePhoto] = useState('/assets/v2/brand/profile-photo.jpg');
-
-  useEffect(() => {
-    fetch('/api/assets')
-      .then((response) => response.json())
-      .then((assets: { profilePhoto?: string }) => {
-        if (assets.profilePhoto) setProfilePhoto(assets.profilePhoto);
-      })
-      .catch(() => undefined);
-  }, []);
+  const profilePhoto = useProfilePhoto();
 
   return (
     <RevealSection id="about" className="v2-section py-20">
