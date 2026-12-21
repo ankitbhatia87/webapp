@@ -9,6 +9,7 @@ import { ButtonType } from "@/app/components/Button/enum";
 import Image from "next/image";
 import ABWLink from "@/app/components/Link";
 import useMatchMedia from "@/app/utils/match-media";
+import FloatingCards from "./components/FloatingCards";
 
 const Banner: FC = (): ReactElement => {
   const isMedium = useMatchMedia("(min-width: 768px)");
@@ -60,15 +61,19 @@ const Banner: FC = (): ReactElement => {
             initial={variants.initial}
             whileInView={{ x: 0, opacity: 1 }}
             transition={{ duration: 1 }}
-            className="w-full lg:w-7/12 items-center flex justify-center relative mt-6"
+            className="w-full lg:w-7/12 items-end flex justify-center lg:justify-end relative mt-6"
           >
             <Image
               src="/ankit.png"
               alt="Ankit Bhatia"
-              className="w-[70%] lg:w-[100%] z-20"
+              className="w-[80%] md:w-[62%] lg:w-[78%] lg:max-w-[500px] z-20 relative"
               width={500}
               height={500}
+              priority
             />
+            <div className="absolute inset-0 z-30">
+              <FloatingCards />
+            </div>
           </motion.div>
         </div>
       </div>

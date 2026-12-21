@@ -1,6 +1,10 @@
+import HeroIdentity from './HeroIdentity';
+
 export default function HeroContent() {
   return (
     <div>
+      <HeroIdentity />
+
       {/* Heading with gradient shimmer */}
       <h1 className="display font-bold h1-hero">
         Building scalable products through{' '}
