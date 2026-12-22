@@ -26,8 +26,7 @@
 
   /* Custom animations */
   --animate-blink: blink 1s ease-in-out infinite;
-  --animate-marquee-ltr: marquee_ltr 20s linear infinite;
-  --animate-marquee-rtl: marquee_rtl 15s linear infinite;
+  --animate-marquee: marquee var(--marquee-duration, 40s) linear infinite;
 
   /* Font sizes */
   --font-size-xs: 0.75rem;
@@ -63,14 +62,10 @@
   50% { opacity: 0; }
 }
 
-@keyframes marquee_rtl {
-  0% { transform: translateX(0); }
-  100% { transform: translateX(-100%); }
-}
-
-@keyframes marquee_ltr {
-  0% { transform: translateX(-100%); }
-  100% { transform: translateX(0); }
+/* Moves a Marquee track by one of its two identical halves, so the loop is seamless. */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
 }
 
 
@@ -178,8 +173,6 @@ h5 {
 
 /* Animation utility classes */
 .animate-blink { animation: var(--animate-blink); }
-.animate-marquee_ltr { animation: var(--animate-marquee-ltr); }
-.animate-marquee_rtl { animation: var(--animate-marquee-rtl); }
 
 /* Custom color utilities */
 .fill-custom-orange { fill: var(--color-custom-orange); }

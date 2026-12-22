@@ -1,5 +1,5 @@
 import { FC, ReactElement } from "react";
-import { TagTone } from "./enum";
+import { TagSize, TagTone } from "./enum";
 import { TagProps } from "./interface";
 
 const TONE_CLASSES: Record<TagTone, string> = {
@@ -7,10 +7,20 @@ const TONE_CLASSES: Record<TagTone, string> = {
   [TagTone.Neutral]: "border-slate-200 bg-slate-50 text-slate-600"
 };
 
+const SIZE_CLASSES: Record<TagSize, string> = {
+  [TagSize.Small]: "px-3 py-1 text-xs",
+  [TagSize.Large]: "px-4 py-2 text-sm md:px-5 md:text-base"
+};
+
 /** Small rounded label, e.g. a skill or keyword. Both tones meet WCAG AA for small text. */
-const Tag: FC<TagProps> = ({ children, tone = TagTone.Accent, className = "" }: TagProps): ReactElement => (
+const Tag: FC<TagProps> = ({
+  children,
+  tone = TagTone.Accent,
+  size = TagSize.Small,
+  className = ""
+}: TagProps): ReactElement => (
   <span
-    className={`inline-block whitespace-nowrap rounded-full border px-3 py-1 text-xs font-euclidCircularBRegular ${TONE_CLASSES[tone]} ${className}`}
+    className={`inline-block whitespace-nowrap rounded-full border font-euclidCircularBRegular ${SIZE_CLASSES[size]} ${TONE_CLASSES[tone]} ${className}`}
   >
     {children}
   </span>

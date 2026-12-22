@@ -23,10 +23,10 @@ export const MILESTONES: Milestone[] = [
   {
     from: 2009,
     to: 2011,
-    title: "Learning to code, then a fall",
+    title: "Learning to code",
     description:
-      "Taught myself jQuery and JavaScript, which landed me a role building a BI product. Then in 2011 a health problem I never imagined knocked my career and life off course. It was also where my spiritual journey began.",
-    tags: ["Treystaa", "JavaScript", "jQuery", "3-month sabbatical", "Meditation"],
+      "Taught myself jQuery and JavaScript, which landed me a role building a BI product.",
+    tags: ["Treystaa", "JavaScript", "jQuery"],
     kind: Career
   },
   {
