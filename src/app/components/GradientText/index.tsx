@@ -4,7 +4,7 @@ import { GradientTextProps } from "./interface";
 
 const TONE_CLASSES: Record<GradientTone, string> = {
   [GradientTone.Brand]: "from-brignt-orange to-bright-yellow",
-  [GradientTone.OnLight]: "from-brignt-orange to-orange-600"
+  [GradientTone.OnLight]: "from-brignt-orange to-amber-600"
 };
 
 /** Inline text filled with an orange brand gradient. */
