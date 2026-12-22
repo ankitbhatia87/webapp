@@ -7,6 +7,8 @@ export interface MarqueeProps {
   duration?: number;
   /** Scroll left to right instead of right to left. */
   reverse?: boolean;
+  /** Freezes the loop where it is, e.g. from a pause button. */
+  paused?: boolean;
   /** Pause while the pointer is over the row. Defaults to true. */
   pauseOnHover?: boolean;
   /**
