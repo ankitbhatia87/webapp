@@ -4,6 +4,7 @@ import { FC, ReactElement, ReactNode, useEffect, useRef, useState } from "react"
 import { motion } from "framer-motion";
 import dynamic from "next/dynamic";
 import Banner from "./features/Banner";
+import Philosophy from "./features/Philosophy";
 import Card from "./components/Card";
 import { CardCommonData } from "./components/Button/interface";
 import Timeline from "./utils/timeline";
@@ -166,6 +167,7 @@ const Home: FC = (): ReactElement => {
   return (
     <>
       <Banner />
+      <Philosophy />
       <motion.div
         initial={{ opacity: 0 }}
         whileInView={{ opacity: 1 }}
