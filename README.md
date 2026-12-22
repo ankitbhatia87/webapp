@@ -8,7 +8,6 @@ A modern, high-performance portfolio website built with Next.js 16, TypeScript, 
 - **TypeScript** for type safety
 - **Tailwind CSS v4** with CSS-based configuration
 - **Framer Motion** for smooth animations
-- **React Lottie** for interactive animations
 - **Responsive Design** - Mobile-first approach
 - **Performance Optimized** - Static generation & code splitting
 - **Custom Fonts** - Poppins, Glorify, Euclid Circular B
@@ -45,7 +44,6 @@ webapp-next/
 ├── public/
 │   ├── fonts/             # Custom fonts
 │   ├── images/            # Images
-│   ├── lotties/           # Lottie animations
 │   └── pdf/               # CV/Resume
 └── package.json
 
@@ -56,7 +54,7 @@ webapp-next/
 - **Framework**: Next.js 16.1.6
 - **Language**: TypeScript 5
 - **Styling**: Tailwind CSS 4.1.18
-- **Animations**: Framer Motion 12.33.0, React Lottie 1.2.10
+- **Animations**: Framer Motion 12.33.0
 - **Linting**: ESLint 9
 
 ## 📝 Available Scripts
