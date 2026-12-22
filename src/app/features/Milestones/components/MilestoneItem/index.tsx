@@ -7,29 +7,42 @@ import GradientText from "@/app/components/GradientText";
 import Heading from "@/app/components/Heading";
 import { HeadingVariant } from "@/app/components/Heading/enum";
 import Reveal from "@/app/components/Reveal";
-import { RevealElement } from "@/app/components/Reveal/enum";
 import Tag from "@/app/components/Tag";
 import { TagTone } from "@/app/components/Tag/enum";
 import Text from "@/app/components/Text";
 import { MilestoneKind, TimelineSide } from "../../enum";
 import { MilestoneItemProps } from "./interface";
 
-const YEAR_CLASSES = "font-display font-semibold text-3xl leading-none md:text-5xl";
-
 /**
- * One entry on the timeline. Mobile: marker on the left line, year above the
- * content. Desktop: content on `side`, year mirrored on the other side of the
- * centre line. Career entries get a card and a filled marker; life entries sit
- * on a soft panel with a hollow marker.
+ * One entry on the timeline. Mobile: a single column beside the left line.
+ * From md up the list is a two-column grid: each entry spans two rows and
+ * starts one row below the previous one, so entries on alternate sides overlap
+ * by about half a card without ever colliding. Career entries get a card and a
+ * filled marker; life entries sit on a lighter, dashed panel with a hollow marker.
  */
-const MilestoneItem: FC<MilestoneItemProps> = ({ milestone, side }: MilestoneItemProps): ReactElement => {
-  const { year, title, description, tags, kind } = milestone;
+const MilestoneItem: FC<MilestoneItemProps> = ({ milestone, side, index }: MilestoneItemProps): ReactElement => {
+  const { from, to, title, description, tags, kind } = milestone;
   const isCareer = kind === MilestoneKind.Career;
   const isLeft = side === TimelineSide.Left;
 
+  const years = (
+    <>
+      <time dateTime={String(from)}>{from}</time>
+      {to && (
+        <>
+          {" – "}
+          <time dateTime={String(to)}>{to}</time>
+        </>
+      )}
+    </>
+  );
+
   const content = (
     <>
-      <Heading variant={HeadingVariant.Title} as="h4" className="pb-2">
+      <p className="pb-2 font-display font-semibold text-2xl leading-none md:text-3xl">
+        {isCareer ? <GradientText>{years}</GradientText> : <span className="text-slate-500">{years}</span>}
+      </p>
+      <Heading variant={HeadingVariant.Title} as="h3" className="pb-2">
         {title}
       </Heading>
       <Text>{description}</Text>
@@ -44,35 +57,26 @@ const MilestoneItem: FC<MilestoneItemProps> = ({ milestone, side }: MilestoneIte
   );
 
   return (
-    <Reveal
-      as={RevealElement.Li}
-      distance={60}
-      amount={0.25}
-      className="relative grid gap-3 pl-12 md:grid-cols-2 md:gap-x-16 md:pl-0"
+    <li
+      style={{ gridRowStart: index + 1 }}
+      className={`relative md:row-span-2 ${isLeft ? "md:col-start-1" : "md:col-start-2"}`}
     >
-      <span
-        aria-hidden
-        className={`absolute left-4 top-1 size-4 -translate-x-1/2 rounded-full ring-4 ring-white md:left-1/2 md:top-3 ${
-          isCareer ? "bg-gradient-to-br from-brignt-orange to-amber-600" : "border-2 border-slate-300 bg-white"
-        }`}
-      />
-
-      <p className={`md:row-start-1 ${isLeft ? "md:col-start-2" : "md:col-start-1 md:text-right"}`}>
-        <time dateTime={String(year)} className={YEAR_CLASSES}>
-          {isCareer ? <GradientText>{year}</GradientText> : <span className="text-slate-500">{year}</span>}
-        </time>
-      </p>
-
-      <div className={`md:row-start-1 ${isLeft ? "md:col-start-1" : "md:col-start-2"}`}>
+      <Reveal distance={60} amount={0.25} className="relative pl-12 md:pl-0">
+        <span
+          aria-hidden
+          className={`absolute left-4 top-7 size-4 -translate-x-1/2 rounded-full ring-4 ring-slate-100 ${
+            isLeft ? "md:left-auto md:-right-8 md:translate-x-1/2" : "md:-left-8"
+          } ${isCareer ? "bg-gradient-to-br from-brignt-orange to-amber-600" : "border-2 border-slate-300 bg-white"}`}
+        />
         {isCareer ? (
           <Card variant={CardVariant.Outlined} className="p-6">
             {content}
           </Card>
         ) : (
-          <div className="rounded-2xl bg-slate-50 p-6">{content}</div>
+          <div className="rounded-2xl border border-dashed border-slate-300 bg-slate-50 p-6">{content}</div>
         )}
-      </div>
-    </Reveal>
+      </Reveal>
+    </li>
   );
 };
 

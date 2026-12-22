@@ -15,10 +15,10 @@ const LINKEDIN_URL = "https://www.linkedin.com/in/bhatia87";
 const NowCard: FC = (): ReactElement => (
   <Reveal distance={60} amount={0.4} className="relative pl-12 pt-16 md:flex md:justify-center md:pl-0">
     {/* Mobile only: covers the timeline line below the marker so the line ends here. */}
-    <span aria-hidden className="absolute bottom-0 left-4 top-20 w-1 -translate-x-1/2 bg-white md:hidden" />
+    <span aria-hidden className="absolute bottom-0 left-4 top-20 w-1 -translate-x-1/2 bg-slate-100 md:hidden" />
     <span aria-hidden className="absolute left-4 top-16 z-10 flex size-4 -translate-x-1/2 md:left-1/2 md:-translate-y-1/2">
       <span className="absolute inline-flex size-full rounded-full bg-orange-400 opacity-75 motion-safe:animate-ping" />
-      <span className="relative inline-flex size-4 rounded-full bg-gradient-to-br from-brignt-orange to-amber-600 ring-4 ring-white" />
+      <span className="relative inline-flex size-4 rounded-full bg-gradient-to-br from-brignt-orange to-amber-600 ring-4 ring-slate-100" />
     </span>
     <Card variant={CardVariant.Outlined} className="w-full max-w-md p-6 md:p-8 md:text-center">
       <Eyebrow className="pb-2">Today</Eyebrow>
