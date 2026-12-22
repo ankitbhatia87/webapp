@@ -1,9 +1,12 @@
-import { PropsWithChildren, ReactElement } from "react";
+import { ReactNode } from "react";
 import { TargetAndTransition, Transition, VariantLabels } from "framer-motion";
+import { CardVariant } from "./enum";
 
-export interface CardProps extends PropsWithChildren {
-  children: ReactElement | ReactElement[];
-  className: string;
+export interface CardProps {
+  children: ReactNode;
+  /** Visual style. Defaults to Elevated. */
+  variant?: CardVariant;
+  className?: string;
   initial?: boolean | TargetAndTransition | VariantLabels;
   whileInView?: TargetAndTransition | VariantLabels;
   transition?: Transition;
