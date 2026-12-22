@@ -42,6 +42,7 @@ Go through this before reporting a V1 change as finished. In your report, list a
 ## T: Testability
 - [ ] Screenshots at three widths are attached to the PR. Refactors show pixel-identical before and after.
 - [ ] The branch `feature/<KEY>-<n>-<slug>` was created from a freshly pulled `main`.
+- [ ] Before committing, you handed over to the developer (what changed, how to test it locally, what you verified) and waited. The developer tested this exact change and approved the commit. You asked again before pushing and opening the PR.
 - [ ] The commit subject starts with the real issue key, `<KEY>-<n>: …`. The key came from the user, Jira or the repo history, never a guess.
 - [ ] The PR and Jira issue are linked, and the issue stays In Progress until the PR merges.
 - [ ] Follow-up ideas are noted for the user as possible tickets in the `<KEY>` project.

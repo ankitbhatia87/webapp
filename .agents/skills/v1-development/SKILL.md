@@ -51,13 +51,23 @@ Supporting files (read them when the step calls for it):
 4. **Build** following §2–§6.
 5. **Clean up** following §7. Remove everything the change made redundant, so no leftovers ship.
 6. **Verify** following §8 and `references/checklist.md`. Verifying after the clean-up proves nothing you removed was still needed.
-7. **Commit** only when the user asks.
+7. **Stop for the developer to test.** Don't commit yet. Leave the changes uncommitted on the branch and hand over to the developer, who tests them locally first. Your handover gives:
+   - **What changed:** the files, and what the visitor will see differently.
+   - **How to test it:** the URL and section to open (with `npm run dev`; if a dev server is already running, use it, and don't stop one you didn't start), the widths to try, and the interactions to check (keyboard, reduced motion, edge cases).
+   - **What you already verified** in §8, and anything you couldn't check.
+   - **One question:** may I commit once you've tested it?
+
+   Then wait. Commit only after the developer says they've tested the change and asks you to commit. If they report a problem, fix it, then go through §5–§6 and this step again.
+   - Approval covers only the change the developer tested. If you change anything after they approve, stop and ask again.
+   - An earlier "commit it" in the conversation, or a general instruction to keep going, doesn't approve a later change.
+8. **Commit** after the developer approves.
+   - Stage only the files you changed, by path.
    - Subject: `<KEY>-<n>: <Imperative summary>`, up to about 72 characters, e.g. `PROJ-11: Add philosophy section to V1 after the banner`. Use the issue key exactly as Jira shows it, in uppercase.
    - Body wrapped at about 72 characters: what changed for the visitor, which atoms were used or added, and any accessibility, contrast or motion decisions with their reasons.
    - Add any attribution trailer your own agent's instructions require.
-8. **Pull request** into `main` when asked. Use the same title as the commit. In the description give a summary, before/after screenshots at 1440, 1024 and 390 px, the checks you ran, and the issue key. **Never merge.** The owner merges.
-9. **Record.** Comment on the Jira issue with the commit hashes and PR link. Leave the issue In Progress until its PR merges, then move it to Done.
-10. **Deploy: don't.** Merges to `main` do not deploy (`vercel.json`). The owner releases production with `npm run deploy:prod` or from the Vercel dashboard. Never run a deploy unless asked.
+9. **Pull request: ask again.** Committing doesn't mean the change is ready for review. Ask before you push the branch and open the PR into `main`. Use the same title as the commit. In the description give a summary, before/after screenshots at 1440, 1024 and 390 px, the checks you ran, and the issue key. **Never merge.** The owner merges.
+10. **Record.** Comment on the Jira issue with the commit hashes and PR link. Leave the issue In Progress until its PR merges, then move it to Done.
+11. **Deploy: don't.** Merges to `main` do not deploy (`vercel.json`). The owner releases production with `npm run deploy:prod` or from the Vercel dashboard. Never run a deploy unless asked.
 
 ## 2. Where code goes
 
