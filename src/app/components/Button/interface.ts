@@ -11,10 +11,3 @@ export interface ButtonProps {
 export interface ButtonTypeProp extends ButtonProps {
   type: ButtonType;
 }
-
-export interface CardCommonData {
-  id: number;
-  icon: ReactNode;
-  heading: string;
-  text: string;
-}
