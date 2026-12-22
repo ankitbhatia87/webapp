@@ -217,7 +217,7 @@ export default function AdminPage() {
         {/* Admin Header */}
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-8">
           <div>
-            <h1 className="text-3xl font-glorify text-white uppercase tracking-wider">
+            <h1 className="text-3xl font-display font-semibold text-white uppercase tracking-wider">
               Admin Dashboard
             </h1>
             <p className="text-gray-400 text-sm mt-1">

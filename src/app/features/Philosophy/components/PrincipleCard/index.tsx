@@ -16,7 +16,7 @@ const PrincipleCard: FC<PrincipleCardProps> = ({
   description
 }: PrincipleCardProps): ReactElement => (
   <Card variant={CardVariant.Outlined} className="h-full p-6 lg:p-8">
-    <GradientText decorative className="block pb-4 font-glorify text-6xl leading-none">
+    <GradientText decorative className="block pb-4 font-display font-semibold text-6xl leading-none">
       {letter}
     </GradientText>
     <Heading variant={HeadingVariant.Title} as="h3" className="pb-3">

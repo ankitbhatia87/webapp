@@ -4,7 +4,7 @@ import { HeadingProps } from "./interface";
 
 const VARIANT_CLASSES: Record<HeadingVariant, string> = {
   [HeadingVariant.Display]:
-    "font-glorify text-4xl leading-tight text-slate-900 md:text-5xl lg:text-6xl",
+    "font-display font-semibold text-4xl leading-tight text-slate-900 md:text-5xl lg:text-6xl",
   [HeadingVariant.Title]: "font-poppinsMedium text-xl text-slate-900"
 };
 

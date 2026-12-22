@@ -59,7 +59,7 @@ const PhotographyPage: FC = (): ReactElement => {
     <div className="min-h-screen bg-black bg-[radial-gradient(#1b1d1d_3px,transparent_1px)] bg-size-[6px_6px]">
       {/* Header */}
       <div className="text-center py-12 px-4">
-        <h1 className="text-4xl md:text-6xl font-glorify text-white uppercase tracking-wider">
+        <h1 className="text-4xl md:text-6xl font-display font-semibold text-white uppercase tracking-wider">
           Photography
         </h1>
 
