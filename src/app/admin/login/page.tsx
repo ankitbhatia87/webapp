@@ -40,7 +40,7 @@ export default function AdminLoginPage() {
   return (
     <div className="min-h-screen bg-black bg-[radial-gradient(#1b1d1d_3px,transparent_1px)] bg-size-[6px_6px] flex items-center justify-center px-4">
       <div className="w-full max-w-md">
-        <h1 className="text-3xl font-glorify text-white text-center uppercase tracking-wider mb-8">
+        <h1 className="text-3xl font-display font-semibold text-white text-center uppercase tracking-wider mb-8">
           Admin Login
         </h1>
 

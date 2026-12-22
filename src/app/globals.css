@@ -20,7 +20,7 @@
   --font-poppins-extrabold: "poppinsExtrabold", sans-serif;
   --font-poppins-bold: "poppinsBold", sans-serif;
   --font-poppins-medium: "poppinsMedium", sans-serif;
-  --font-glorify: "glorify", sans-serif;
+  --font-display: var(--font-outfit), sans-serif;
   --font-euclid-circular-b-light: "euclid-circular-b-light", sans-serif;
   --font-euclid-circular-b-regular: "euclid-circular-b-regular", sans-serif;
 
@@ -93,13 +93,6 @@
   font-family: "poppinsMedium";
   src: url("/fonts/Poppins-Medium.ttf") format("truetype");
   font-weight: 500;
-  font-style: normal;
-}
-
-@font-face {
-  font-family: "glorify";
-  src: url("/fonts/Glorifydemo.otf") format("opentype");
-  font-weight: normal;
   font-style: normal;
 }
 
@@ -180,7 +173,6 @@ h5 {
 .font-poppinsExtrabold { font-family: var(--font-poppins-extrabold); }
 .font-poppinsBold { font-family: var(--font-poppins-bold); }
 .font-poppinsMedium { font-family: var(--font-poppins-medium); }
-.font-glorify { font-family: var(--font-glorify); }
 .font-euclidCircularBLight { font-family: var(--font-euclid-circular-b-light); }
 .font-euclidCircularBRegular { font-family: var(--font-euclid-circular-b-regular); }
 

@@ -205,7 +205,7 @@ const Home: FC = (): ReactElement => {
         </ScrollingText>
       </div>
       <div className="flex justify-center items-center flex-col relative bg-white">
-        <h2 className="pt-10 pb-2 font-glorify uppercase bg-gradient-to-r from-brignt-orange to-bright-yellow text-transparent bg-clip-text">
+        <h2 className="pt-10 pb-2 font-display font-semibold uppercase bg-gradient-to-r from-brignt-orange to-bright-yellow text-transparent bg-clip-text">
           Milestones
         </h2>
         <h4 className="font-euclidCircularBRegular text-zinc-400">Life in a nutshell</h4>
