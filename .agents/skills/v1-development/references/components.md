@@ -1,0 +1,63 @@
+# V1 component catalogue
+
+The shared atoms in `src/app/components/`. Reuse these before writing new UI. Import a component from `@/app/components/<Name>` and its enum from `@/app/components/<Name>/enum`.
+
+If something here is out of date, the source file is the truth. Update this catalogue in the same change that adds or alters an atom.
+
+## Layout and surfaces
+
+| Component | Props (defaults) | Use for |
+|---|---|---|
+| `Card` | `variant?: CardVariant` (`Elevated`), `className`, plus Framer `initial` / `whileInView` / `transition` | Any boxed content. Renders a `motion.div`. |
+| `SectionHeader` | `eyebrow: string`, `title: ReactNode`, `description?: ReactNode`, `headingId: string`, `className` | Opens every section: eyebrow, h2 Display heading and lead paragraph, rising in on scroll. |
+| `CodeWindow` | `children` (pre-highlighted spans), `className` | Faux editor window (dark). Used in the banner. |
+| `Dialog` | `open`, `onClose`, `children`, `ariaLabel?` / `ariaLabelledBy?` | Accessible modal on native `<dialog>`: focus trap, Escape, focus return. Children draw the overlay and panel. |
+| `Lightbox` | `photos`, `currentIndex`, `isOpen`, `onClose`, `onNext`, `onPrev` | Photo viewer (photography page). |
+
+`CardVariant`:
+- `Elevated`: white with a strong shadow (the original V1 card).
+- `Outlined`: white with a light border and soft shadow, and an orange border on hover. **The default choice for light sections.**
+- `Glass`: translucent dark panel, for over photos or dark backgrounds.
+
+## Typography
+
+| Component | Props (defaults) | Notes |
+|---|---|---|
+| `Heading` | `variant: HeadingVariant` (required), `as?: "h1"–"h4"` (`h2`), `id?`, `className` | `Display`: Outfit, 4xl → 6xl, slate-900, for section titles. `Title`: Poppins Medium xl, for cards. The look is independent of the level. |
+| `Text` | `variant?: TextVariant` (`Body`), `className` | Renders a `<p>`. `Lead`: Euclid light, lg, slate-600. `Body`: slate-600, relaxed. |
+| `Eyebrow` | `children`, `className` | Small uppercase orange-700 label (passes AA on light backgrounds). |
+| `GradientText` | `tone?: GradientTone` (`OnLight`), `decorative?: boolean` (`false`), `className` | Inline gradient span. `OnLight`: bright orange → amber-600, for light backgrounds. `Brand`: orange → yellow, for dark backgrounds only. `decorative` sets `aria-hidden`. |
+| `Tag` | `tone?: TagTone` (`Accent`), `className` | Rounded pill label. `Accent`: orange-700 on orange-50. `Neutral`: slate-600 on slate-50. Both pass AA. |
+
+## Motion
+
+| Component | Props (defaults) | Notes |
+|---|---|---|
+| `Reveal` | `as?: RevealElement` (`Div`; also `Section`, `Header`, `Ul`, `Li`), `distance?` px (`0`), `duration?` s (`0.8`), `delay?` s (`0`), `amount?` 0–1 (`0.3`), `once?` (`false`), `id`, `className`, `aria-labelledby` | Fade, plus an optional rise, on scroll into view, using `EASE_OUT`. Respects reduced motion. Use `as={RevealElement.Section}` with `amount={0}` for a section shell. |
+| `Float` | `duration` s (required), `delay?`, `distance?` px, `className` | Endless gentle bob, e.g. for floating cards. |
+
+Token: `EASE_OUT = [0.22, 1, 0.36, 1]` in `src/app/utils/motion.ts`. Add new motion tokens there.
+
+## Actions and links
+
+| Component | Props | Notes |
+|---|---|---|
+| `ABWButton` (`components/Button`) | `type: ButtonType` (`Primary`, `Secondary`, `Tertiary`, `IconButton`), `onClick`, `disabled`, `className` | Legacy. `type` is the variant, not the HTML type. Primary and Secondary use orange-400, which fails contrast on white, and outlines are removed. Improve it before using it on light sections. |
+| `ABWLink` (`components/Link`) | `href`, `target`, `title`, `children: ReactElement` | Legacy link wrapper. |
+
+For a call-to-action link on a light section, follow `features/Milestones/components/NowCard` (slate-900 pill, hover orange-700, visible focus ring, sr-only new-tab note).
+
+## Other
+
+- `Image` (`src`, `alt`, `className`), `Icons` (`parentClassName`, `className`, `width`, `height`), `Loader`, and `AuthProvider` (next-auth session provider in the root layout).
+- `V1Chrome` wraps V1 routes with the `Header` and `Footer` features. V2 routes skip it.
+
+## Hooks (`src/app/hooks/`)
+
+- `useMediaQuery(query): boolean` is hydration-safe: it reports `false` on the server and on the first client render. Prefer it to `utils/match-media`, which reads the viewport during render.
+
+## Feature examples to copy from
+
+- `features/Philosophy`: the simplest complete section. Shell, SectionHeader, a data-driven grid of cards with a staggered Reveal.
+- `features/Milestones`: a richer section with feature enums, alternating layout, a scroll-linked progress line and a CTA card.
+- `features/Banner/components/FloatingCards`: one large component split into small typed parts, with content in `data.tsx`.
