@@ -1,9 +1,11 @@
 import { ReactNode } from "react";
-import { TagTone } from "./enum";
+import { TagSize, TagTone } from "./enum";
 
 export interface TagProps {
   children: ReactNode;
   /** Defaults to Accent. */
   tone?: TagTone;
+  /** Defaults to Small. */
+  size?: TagSize;
   className?: string;
 }
