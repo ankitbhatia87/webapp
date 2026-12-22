@@ -9,6 +9,8 @@ export interface MarqueeProps {
   reverse?: boolean;
   /** Freezes the loop where it is, e.g. from a pause button. */
   paused?: boolean;
+  /** Pause while the pointer is over the row. Defaults to true. */
+  pauseOnHover?: boolean;
   /**
    * Copies of the items in each half of the loop. Raise it if one pass of the
    * items is narrower than half the widest screen. Defaults to 2.

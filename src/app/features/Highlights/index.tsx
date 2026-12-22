@@ -19,10 +19,15 @@ const OUTLINED = "text-transparent [-webkit-text-stroke:1.5px_var(--color-slate-
  * "At a glance": two marquee rows between Skills and Milestones. Statements in
  * large display type run one way, the craft as pills runs the other.
  *
- * The heading is for screen readers only; sighted visitors read the band as a
- * break between sections. The pause button covers WCAG 2.2.2 (moving content
- * must be stoppable). Reduced-motion visitors get both rows static and
- * wrapped, so the button is hidden for them.
+ * Moving content must be stoppable (WCAG 2.2.2), so a quiet icon button in the
+ * top right corner pauses and resumes both rows. It has no fill or border so it
+ * doesn't compete with the text; the slate-500 icon still clears 3:1 on
+ * slate-50, and the 36px hit area stays for touch. It comes first in the markup so
+ * keyboard and screen-reader users reach it before the moving text; its
+ * accessible name says what it will do next. Each row also pauses while the
+ * pointer is over it. The heading is for screen readers only; sighted visitors
+ * read the band as a break between sections. Reduced-motion visitors get both
+ * rows static and wrapped, so the button is hidden for them.
  */
 const Highlights: FC = (): ReactElement => {
   const [paused, setPaused] = useState(false);
@@ -30,11 +35,29 @@ const Highlights: FC = (): ReactElement => {
   return (
     <section
       aria-labelledby={HEADING_ID}
-      className="border-y border-slate-200 bg-slate-50 py-8 md:py-10"
+      className="relative border-y border-slate-200 bg-slate-50 pb-8 pt-14 md:pb-10 md:pt-16 motion-reduce:pt-8 motion-reduce:md:pt-10"
     >
       <h2 id={HEADING_ID} className="sr-only">
         At a glance
       </h2>
+
+      <button
+        type="button"
+        onClick={() => setPaused((isPaused) => !isPaused)}
+        aria-label={paused ? "Play scrolling text" : "Pause scrolling text"}
+        title={paused ? "Play" : "Pause"}
+        className="absolute right-3 top-3 z-10 inline-flex size-9 items-center justify-center rounded-full text-slate-500 transition-colors hover:bg-slate-200/70 hover:text-slate-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-700 md:right-5 md:top-4 motion-reduce:hidden"
+      >
+        {paused ? (
+          <svg aria-hidden viewBox="0 0 16 16" className="size-3 translate-x-px fill-current">
+            <path d="M4 2.5v11l9-5.5z" />
+          </svg>
+        ) : (
+          <svg aria-hidden viewBox="0 0 16 16" className="size-3 fill-current">
+            <path d="M3.5 2h3v12h-3zM9.5 2h3v12h-3z" />
+          </svg>
+        )}
+      </button>
 
       <Marquee
         duration={70}
@@ -69,26 +92,6 @@ const Highlights: FC = (): ReactElement => {
           </li>
         ))}
       </Marquee>
-
-      <div className="mx-auto mt-5 flex max-w-7xl justify-end px-6 md:mt-6 lg:px-32 motion-reduce:hidden">
-        <button
-          type="button"
-          onClick={() => setPaused((isPaused) => !isPaused)}
-          className="inline-flex items-center gap-2 rounded-full border border-slate-300 bg-white px-3 py-1.5 text-xs text-slate-600 transition-colors hover:border-slate-400 hover:text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-700"
-        >
-          {paused ? (
-            <svg aria-hidden viewBox="0 0 16 16" className="size-3 fill-current">
-              <path d="M4 2.5v11l9-5.5z" />
-            </svg>
-          ) : (
-            <svg aria-hidden viewBox="0 0 16 16" className="size-3 fill-current">
-              <path d="M3.5 2h3v12h-3zM9.5 2h3v12h-3z" />
-            </svg>
-          )}
-          {paused ? "Play" : "Pause"}
-          <span className="sr-only"> scrolling text</span>
-        </button>
-      </div>
     </section>
   );
 };
