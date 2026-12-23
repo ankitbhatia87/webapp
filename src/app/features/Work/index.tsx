@@ -16,20 +16,27 @@ const HEADING_ID = "work-heading";
  *
  * From xl, a sticky details panel sits on the left while the project cards
  * stack up on the right as you scroll; the panel follows whichever card is on
- * top (the last one crossing the middle of the viewport). Below xl each
- * project is its card and its details: stacked on phones, side by side from md. The stacking is plain
- * `position: sticky`, so it works the same with reduced motion.
+ * top. Below xl each project is its card and its details: stacked on phones,
+ * side by side from md. The stacking is plain `position: sticky`, so it works
+ * the same with reduced motion.
  */
 const Work: FC = (): ReactElement => {
-  const [inView, setInView] = useState<boolean[]>(() => WORK_HIGHLIGHTS.map(() => false));
+  // The active card is the last one crossing the middle of the viewport. When
+  // none is (above the first card, or once the finished stack scrolls away),
+  // keep the previous one rather than jumping back to the first.
+  const [{ activeIndex }, setTracking] = useState(() => ({
+    inView: WORK_HIGHLIGHTS.map(() => false),
+    activeIndex: 0
+  }));
 
   const handleInViewChange = useCallback((index: number, isInView: boolean) => {
-    setInView((current) =>
-      current[index] === isInView ? current : current.map((value, i) => (i === index ? isInView : value))
-    );
+    setTracking((current) => {
+      if (current.inView[index] === isInView) return current;
+      const inView = current.inView.map((value, i) => (i === index ? isInView : value));
+      const last = inView.lastIndexOf(true);
+      return { inView, activeIndex: last >= 0 ? last : current.activeIndex };
+    });
   }, []);
-
-  const activeIndex = Math.max(inView.lastIndexOf(true), 0);
 
   return (
     <Reveal

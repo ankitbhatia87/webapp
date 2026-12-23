@@ -19,9 +19,9 @@ export const WORK_HIGHLIGHTS: WorkHighlight[] = [
   {
     company: "Novo",
     sector: "Fintech · Small business banking",
-    title: "The architecture behind a top revenue line",
+    title: "Micro-frontends behind a top revenue line",
     summary:
-      "Designed the SPA and micro-frontend architecture Novo's product suite was built on, then led frontend delivery for Express ACH, Novo Funding and Debit Card. Led the move from JavaScript to TypeScript and shipped feature flags and role-based access end to end in Node, GraphQL and React.",
+      "Designed the SPA and micro-frontend architecture Novo's product suite was built on, then led frontend delivery on it for Express ACH, Novo Funding and Debit Card. I also led the move from JavaScript to TypeScript and shipped feature flags and role-based access end to end in Node, GraphQL and React.",
     period: "Sep 2021 – Dec 2024",
     role: "Senior Frontend Engineer II",
     metrics: [
@@ -29,17 +29,17 @@ export const WORK_HIGHLIGHTS: WorkHighlight[] = [
       { value: "$10M+", label: "funding disbursed to small businesses" },
       { value: "$200K", label: "new revenue in the first month" }
     ],
-    focus: ["Micro-frontends", "TypeScript migration", "GraphQL", "Feature flags"]
+    focus: ["Micro-frontends", "SPA architecture", "TypeScript migration", "Feature flags"]
   },
   {
     company: "Sberbank",
     sector: "Retail banking · Guarantees and loans",
-    title: "Teams that ship without waiting on each other",
+    title: "Raising the bar across the frontend team",
     summary:
-      "Designed reusable React patterns on a micro-frontend platform so independently deployed teams could release without coordinating. Closed architectural gaps in the Guarantees and Loans modules before they became scaling problems, and drove TypeScript and ESLint adoption across squads to bring bug rates down.",
+      "Led frontend work on the Guarantees and Loans modules of Sberbank's retail banking platform. I fixed architectural weak spots before they turned into performance or maintenance problems, rolled out TypeScript and ESLint across the frontend team to bring bug rates down, and used code review to teach rather than to block.",
     period: "Oct 2024 – Apr 2025",
     role: "Lead Software Engineer, Frontend",
-    metrics: [{ value: "Zero", label: "release coordination needed between independently deployed teams" }],
-    focus: ["Micro-frontends", "Component patterns", "TypeScript adoption", "Code review"]
+    metrics: [{ value: "TypeScript", label: "adopted across the wider frontend team" }],
+    focus: ["Frontend architecture", "TypeScript adoption", "ESLint", "Code review"]
   }
 ];
