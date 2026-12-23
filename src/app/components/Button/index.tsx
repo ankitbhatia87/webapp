@@ -4,20 +4,16 @@ import { FC, ReactElement } from "react";
 import { ButtonType } from "./enum";
 import { ButtonTypeProp } from "./interface";
 import Button from "./Button";
+import { PRIMARY_CLASSES, PRIMARY_LABEL_CLASSES, PRIMARY_SWEEP_CLASSES } from "./styles";
 
 const ABWButton: FC<ButtonTypeProp> = (props: ButtonTypeProp): ReactElement => {
   const { type, className, children, ...rest } = props;
   return (
     <>
       {type === ButtonType.Primary && (
-        <Button
-          className={`rounded-md px-3.5 py-2 m-1 overflow-hidden relative group cursor-pointer border-none font-medium border-orange-600 text-white bg-orange-400 ${className}`}
-          {...rest}
-        >
-          <span className="absolute w-64 h-0 transition-all duration-300 origin-center rotate-45 -translate-x-20 bg-white top-1/2 group-hover:h-64 group-hover:-translate-y-32 ease"></span>
-          <span className="relative text-white transition duration-300 group-hover:text-orange-400 ease">
-            {children}
-          </span>
+        <Button className={`${PRIMARY_CLASSES} border-none border-orange-600 ${className}`} {...rest}>
+          <span className={PRIMARY_SWEEP_CLASSES}></span>
+          <span className={PRIMARY_LABEL_CLASSES}>{children}</span>
         </Button>
       )}
       {type === ButtonType.Secondary && (

@@ -43,9 +43,10 @@ Token: `EASE_OUT = [0.22, 1, 0.36, 1]` in `src/app/utils/motion.ts`. Add new mot
 | Component | Props | Notes |
 |---|---|---|
 | `ABWButton` (`components/Button`) | `type: ButtonType` (`Primary`, `Secondary`, `Tertiary`, `IconButton`), `onClick`, `disabled`, `className` | Legacy. `type` is the variant, not the HTML type. Primary and Secondary use orange-400, which fails contrast on white, and outlines are removed. Improve it before using it on light sections. |
+| `ButtonLink` (`components/ButtonLink`) | `href`, `children`, `external?` (`false`), `className` | A real `<a>` styled as the Primary button (classes shared through `components/Button/styles.ts`), with a visible focus ring and the Secondary button's 1px orange-400 border, which keeps its edge visible on hover over light backgrounds. `external` opens a new tab with `noopener noreferrer` and adds the sr-only new-tab note. |
 | `ABWLink` (`components/Link`) | `href`, `target`, `title`, `children: ReactElement` | Legacy link wrapper. |
 
-For a call-to-action link on a light section, follow `features/Milestones/components/NowCard` (slate-900 pill, hover orange-700, visible focus ring, sr-only new-tab note).
+For a call-to-action link, use `ButtonLink` so it matches the site's other buttons (see `features/Milestones/components/NowCard`). Never wrap a `<button>` in a link.
 
 ## Other
 

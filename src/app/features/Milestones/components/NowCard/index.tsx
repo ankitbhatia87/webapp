@@ -1,6 +1,7 @@
 "use client";
 
 import { FC, ReactElement } from "react";
+import ButtonLink from "@/app/components/ButtonLink";
 import Card from "@/app/components/Card";
 import { CardVariant } from "@/app/components/Card/enum";
 import Eyebrow from "@/app/components/Eyebrow";
@@ -26,16 +27,9 @@ const NowCard: FC = (): ReactElement => (
         You are here. So am I.
       </Heading>
       <Text>Let&rsquo;s connect and build something remarkable together.</Text>
-      <a
-        href={LINKEDIN_URL}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="mt-5 inline-flex items-center gap-2 rounded-full bg-slate-900 px-5 py-2.5 text-sm text-white transition-colors duration-300 hover:bg-orange-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-700"
-      >
+      <ButtonLink href={LINKEDIN_URL} external className="mt-5">
         Say hello on LinkedIn
-        <span aria-hidden>&rarr;</span>
-        <span className="sr-only">(opens in a new tab)</span>
-      </a>
+      </ButtonLink>
     </Card>
   </Reveal>
 );
