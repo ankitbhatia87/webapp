@@ -8,25 +8,18 @@ import GreetingText from "./components/GreetingText";
 import { ButtonType } from "@/app/components/Button/enum";
 import Image from "next/image";
 import ABWLink from "@/app/components/Link";
-import useMatchMedia from "@/app/utils/match-media";
 import FloatingCards from "./components/FloatingCards";
 
+/**
+ * The dark hero: greeting, rotating role text, call to action and portrait
+ * with floating cards.
+ *
+ * The portrait slides in from the same 50px offset at every width. It used to
+ * read the viewport during render to skip the slide on phones, which made the
+ * server and client markup differ (a hydration error); the banner clips its
+ * overflow, so the slide is safe on narrow screens too.
+ */
 const Banner: FC = (): ReactElement => {
-  const isMedium = useMatchMedia("(min-width: 768px)");
-
-  const variants = isMedium
-    ? {
-        initial: {
-          x: 50,
-          opacity: 0
-        }
-      }
-    : {
-        initial: {
-          x: 0,
-          opacity: 0
-        }
-      };
   return (
     <motion.div
       initial={{ opacity: 0 }}
@@ -58,7 +51,7 @@ const Banner: FC = (): ReactElement => {
             </ABWLink>
           </motion.div>
           <motion.div
-            initial={variants.initial}
+            initial={{ x: 50, opacity: 0 }}
             whileInView={{ x: 0, opacity: 1 }}
             transition={{ duration: 1 }}
             className="w-full lg:w-7/12 items-end flex justify-center lg:justify-end relative mt-6"

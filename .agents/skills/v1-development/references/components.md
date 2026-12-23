@@ -54,7 +54,7 @@ For a call-to-action link on a light section, follow `features/Milestones/compon
 
 ## Hooks (`src/app/hooks/`)
 
-- `useMediaQuery(query): boolean` is hydration-safe: it reports `false` on the server and on the first client render. Prefer it to `utils/match-media`, which reads the viewport during render.
+- `useMediaQuery(query): boolean` is hydration-safe: it reports `false` on the server and on the first client render. Never read the viewport during render instead (the old `utils/match-media` did, and caused the Banner hydration error fixed in ABP-10).
 
 ## Feature examples to copy from
 

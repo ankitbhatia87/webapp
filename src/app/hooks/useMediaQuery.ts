@@ -6,9 +6,8 @@ import { useCallback, useSyncExternalStore } from "react";
  * Whether a CSS media query matches, kept in sync as the viewport changes.
  *
  * Hydration-safe: the server and the first client render both report false,
- * then React re-renders with the real value. (utils/match-media reads the
- * viewport during the first render, which can make server and client markup
- * differ.)
+ * then React re-renders with the real value. Never read the viewport during
+ * render instead: server and client markup would differ (see ABP-10).
  */
 const useMediaQuery = (query: string): boolean => {
   const subscribe = useCallback(
