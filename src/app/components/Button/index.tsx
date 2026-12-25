@@ -22,7 +22,8 @@ const ABWButton: FC<ButtonTypeProp> = (props: ButtonTypeProp): ReactElement => {
           {...rest}
         >
           <span className="absolute w-64 h-0 transition-all duration-300 origin-center rotate-45 -translate-x-20 bg-orange-400 top-1/2 group-hover:h-64 group-hover:-translate-y-32 ease"></span>
-          <span className="relative text-orange-400 transition duration-300 group-hover:text-white ease">
+          {/* On the orange-400 sweep the label turns slate-950: white would be 2:1. */}
+          <span className="relative text-orange-400 transition duration-300 group-hover:text-slate-950 ease">
             {children}
           </span>
         </Button>
