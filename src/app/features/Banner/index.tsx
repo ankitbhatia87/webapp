@@ -3,12 +3,12 @@
 import { FC, ReactElement } from "react";
 import { motion } from "framer-motion";
 import DynamicTextComp from "./components/DynamicText";
-import ABWButton from "@/app/components/Button";
+import ButtonLink from "@/app/components/ButtonLink";
 import GreetingText from "./components/GreetingText";
-import { ButtonType } from "@/app/components/Button/enum";
 import Image from "next/image";
-import ABWLink from "@/app/components/Link";
 import FloatingCards from "./components/FloatingCards";
+
+const LINKEDIN_URL = "https://www.linkedin.com/in/bhatia87";
 
 /**
  * The dark hero: greeting, rotating role text, call to action and portrait
@@ -39,16 +39,9 @@ const Banner: FC = (): ReactElement => {
           >
             <GreetingText />
             <DynamicTextComp className="w-full text-center lg:flex lg:gap-2 font-euclidCircularBLight whitespace-nowrap" />
-            <ABWLink
-              to=""
-              href="https://www.linkedin.com/in/bhatia87"
-              target="_blank"
-              title="See the code here"
-            >
-              <ABWButton type={ButtonType.Primary} className="">
-                Say Hello!
-              </ABWButton>
-            </ABWLink>
+            <ButtonLink href={LINKEDIN_URL} external>
+              Say Hello!
+            </ButtonLink>
           </motion.div>
           <motion.div
             initial={{ x: 50, opacity: 0 }}
