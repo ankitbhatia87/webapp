@@ -7,7 +7,7 @@ import Card from "@/app/components/Card";
 import { CardVariant } from "@/app/components/Card/enum";
 import { FloatingCardProps } from "./interface";
 
-/** Glass card positioned over the banner photo: fades in once, then bobs gently. */
+/** Light frosted card positioned over the banner photo: fades in once, then bobs gently. */
 const FloatingCard: FC<FloatingCardProps> = ({
   children,
   className,

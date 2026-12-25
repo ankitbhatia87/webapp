@@ -11,7 +11,7 @@ Go through this before reporting a V1 change as finished. In your report, list a
 ## U: User-centric
 - [ ] The content reads well and is accurate. Copy lives in `data.ts`, not in JSX.
 - [ ] It fits the page story: the section is mounted in the right place in `page.tsx`, and its background differs from both neighbours.
-- [ ] It's light-themed, and the dark banner is untouched.
+- [ ] It's light-themed, and the banner's look is unchanged unless the owner asked.
 
 ## R: Reach (responsive and accessible)
 - [ ] It looks right at 390, 1024 and 1440 px, with no horizontal scroll at 320 px.

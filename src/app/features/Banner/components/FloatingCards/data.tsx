@@ -5,13 +5,13 @@ import { ArchitectureCardProps } from "./components/ArchitectureCard/interface";
 /** Engineering philosophy as code, with syntax-highlight spans. */
 export const IMPACT_SNIPPET: ReactElement = (
   <>
-    <span className="text-orange-400">function</span> <span className="text-yellow-300">buildImpact</span>(problem) {"{"}
-    {"\n  "}<span className="text-orange-400">const</span> scope = discoverConstraints();
-    {"\n  "}<span className="text-orange-400">const</span> tradeoff = chooseArchitecture(scope);
-    {"\n  "}<span className="text-orange-400">const</span> shipped = implement(tradeoff);
-    {"\n  "}<span className="text-zinc-500">{"// then make it someone else's"}</span>
-    {"\n  "}<span className="text-zinc-500">{"// problem to maintain, safely."}</span>
-    {"\n  "}<span className="text-orange-400">return</span> {"{"} shipped, ownable: <span className="text-green-400">true</span> {"}"};
+    <span className="text-orange-700">function</span> <span className="text-amber-700">buildImpact</span>(problem) {"{"}
+    {"\n  "}<span className="text-orange-700">const</span> scope = discoverConstraints();
+    {"\n  "}<span className="text-orange-700">const</span> tradeoff = chooseArchitecture(scope);
+    {"\n  "}<span className="text-orange-700">const</span> shipped = implement(tradeoff);
+    {"\n  "}<span className="text-slate-600">{"// then make it someone else's"}</span>
+    {"\n  "}<span className="text-slate-600">{"// problem to maintain, safely."}</span>
+    {"\n  "}<span className="text-orange-700">return</span> {"{"} shipped, ownable: <span className="text-green-700">true</span> {"}"};
     {"\n}"}
   </>
 );

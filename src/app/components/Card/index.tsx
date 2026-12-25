@@ -12,7 +12,7 @@ const VARIANT_CLASSES: Record<CardVariant, string> = {
   [CardVariant.Outlined]:
     "rounded-2xl border border-slate-200 bg-white shadow-sm transition-[border-color,box-shadow] duration-300 hover:border-orange-300 hover:shadow-md",
   [CardVariant.Glass]:
-    "rounded-xl border border-zinc-700/70 bg-zinc-900/80 shadow-2xl shadow-black/60 backdrop-blur-md"
+    "rounded-xl border border-slate-300 bg-white/75 shadow-xl shadow-slate-900/10 backdrop-blur-md"
 };
 
 const Card: FC<CardProps> = (props): ReactElement => {

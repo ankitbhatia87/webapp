@@ -45,7 +45,7 @@ const useTypingText = (words: string[], speed: number): ReactElement => {
   return (
     <>
       {words.length > 0 && wordToPrint}
-      <span className="animate-blink text-orange-400">_</span>
+      <span aria-hidden="true" className="animate-blink text-brignt-orange">_</span>
     </>
   );
 };

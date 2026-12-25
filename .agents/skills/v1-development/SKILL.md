@@ -110,7 +110,7 @@ src/app/
 
 ## 4. Visual design
 
-- **Light theme first.** New sections use light backgrounds. Alternate `bg-white`, `bg-slate-50` and `bg-slate-100` so neighbouring sections separate. Text colours: `text-slate-900` for headings, `text-slate-600` for body, `text-slate-500` for muted. Light/dark theming is deferred to ABP-13. The banner is dark: don't restyle it without asking.
+- **Light theme first.** New sections use light backgrounds. Alternate `bg-white`, `bg-slate-50` and `bg-slate-100` so neighbouring sections separate. Text colours: `text-slate-900` for headings, `text-slate-600` for body, `text-slate-500` for muted. Light/dark theming is deferred to ABP-13. The banner is light too since ABP-29 (dotted slate-100 texture, frosted light floating cards); ask before changing its look.
 - **Section shell:** `px-6 py-16 lg:px-32 lg:py-24`, with content in `mx-auto max-w-7xl` (or `max-w-5xl` for narrow, reading-heavy content), opened by `SectionHeader`. See `references/templates.md`.
 - **Typography comes from atoms.** Don't use raw font classes. `Heading` Display (Outfit, `font-display`) titles sections and `Heading` Title (Poppins Medium) titles cards. `Text` Lead and Body set paragraphs, and `Eyebrow` sets labels.
 - **Brand colours:** `brignt-orange` (#f83600; the misspelling *is* the token name, so use it as spelled), `bright-yellow` (#facc22) and `custom-orange` (#FF9900), defined in `globals.css` `@theme`.
@@ -212,6 +212,6 @@ Finish with `references/checklist.md`.
 ## 10. Ask first, or leave alone
 
 - **ABP-14 design-system next steps are parked:** colour tokens, a `cn()` helper, a barrel export, a component catalogue page and visual-regression tests. Keep building from the existing atoms, but don't start these unless the user asks.
-- Dark theme (ABP-13), restyling the dark banner, any V2 change, new dependencies, deploys, merging PRs.
+- Dark theme (ABP-13), restyling the banner, any V2 change, new dependencies, deploys, merging PRs.
 
 When you finish, suggest improvements you noticed but did not make. The owner welcomes them, and they can become new tickets in the `<KEY>` project.
