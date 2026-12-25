@@ -11,7 +11,7 @@ const ABWButton: FC<ButtonTypeProp> = (props: ButtonTypeProp): ReactElement => {
   return (
     <>
       {type === ButtonType.Primary && (
-        <Button className={`${PRIMARY_CLASSES} border-none border-orange-600 ${className}`} {...rest}>
+        <Button className={`${PRIMARY_CLASSES} ${className}`} {...rest}>
           <span className={PRIMARY_SWEEP_CLASSES}></span>
           <span className={PRIMARY_LABEL_CLASSES}>{children}</span>
         </Button>

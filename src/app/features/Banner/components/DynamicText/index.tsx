@@ -24,7 +24,7 @@ const DynamicTextComp: FC<DynamicTextProps> = (
   return (
     <div className={`${className}`}>
       {/* <p className="text-xl pb-2 text-white tracking-wide">a.k.a.</p> */}
-      <p className="text-xl pb-4 text-orange-400 tracking-wider">{printText}</p>
+      <p className="text-xl pb-4 text-slate-700 tracking-wider">{printText}</p>
     </div>
   );
 };

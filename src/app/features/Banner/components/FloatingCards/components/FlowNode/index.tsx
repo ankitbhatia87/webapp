@@ -6,11 +6,11 @@ const FlowNode: FC<FlowNodeProps> = ({ icon, label }: FlowNodeProps): ReactEleme
   <div className="flex flex-col items-center gap-1.5">
     <span
       aria-hidden="true"
-      className="grid h-7 w-7 place-items-center rounded-lg bg-orange-400/15 text-sm text-orange-400 lg:h-8 lg:w-8"
+      className="grid h-7 w-7 place-items-center rounded-lg bg-orange-100 text-sm text-brignt-orange lg:h-8 lg:w-8"
     >
       {icon}
     </span>
-    <span className="text-[10px] text-zinc-400 lg:text-[11px]">{label}</span>
+    <span className="text-[10px] text-slate-600 lg:text-[11px]">{label}</span>
   </div>
 );
 

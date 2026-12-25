@@ -6,12 +6,13 @@
 
 /**
  * The pill: orange-400 fill with a slate-950 label (about 8:1; white was only
- * 2:1, below WCAG AA). `group` drives the hover sweep. The
- * border is left to each user: `border-none` and `border-solid` both set
- * `border-style`, so one can't reliably override the other through className.
+ * 2:1, below WCAG AA) and a 1px orange-400 border. `group` drives the hover
+ * sweep. At rest the border blends into the fill; on hover it keeps the
+ * button's edge visible while the white sweep covers it, which matters on
+ * light backgrounds. It lives here so every Primary button has it.
  */
 export const PRIMARY_CLASSES =
-  "rounded-md px-3.5 py-2 m-1 overflow-hidden relative group cursor-pointer font-medium text-slate-950 bg-orange-400";
+  "rounded-md px-3.5 py-2 m-1 overflow-hidden relative group cursor-pointer border border-solid border-orange-400 font-medium text-slate-950 bg-orange-400";
 
 /** The white square that sweeps up through the pill on hover. Decorative. */
 export const PRIMARY_SWEEP_CLASSES =

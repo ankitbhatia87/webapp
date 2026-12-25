@@ -10,14 +10,14 @@ If something here is out of date, the source file is the truth. Update this cata
 |---|---|---|
 | `Card` | `variant?: CardVariant` (`Elevated`), `className`, plus Framer `initial` / `whileInView` / `transition` | Any boxed content. Renders a `motion.div`. |
 | `SectionHeader` | `eyebrow: string`, `title: ReactNode`, `description?: ReactNode`, `headingId: string`, `className` | Opens every section: eyebrow, h2 Display heading and lead paragraph, rising in on scroll. |
-| `CodeWindow` | `children` (pre-highlighted spans), `className` | Faux editor window (dark). Used in the banner. |
+| `CodeWindow` | `children` (pre-highlighted spans), `className` | Faux editor window (light; syntax spans use 700 shades). Used in the banner. |
 | `Dialog` | `open`, `onClose`, `children`, `ariaLabel?` / `ariaLabelledBy?` | Accessible modal on native `<dialog>`: focus trap, Escape, focus return. Children draw the overlay and panel. |
 | `Lightbox` | `photos`, `currentIndex`, `isOpen`, `onClose`, `onNext`, `onPrev` | Photo viewer (photography page). |
 
 `CardVariant`:
 - `Elevated`: white with a strong shadow (the original V1 card).
 - `Outlined`: white with a light border and soft shadow, and an orange border on hover. **The default choice for light sections.**
-- `Glass`: translucent dark panel, for over photos or dark backgrounds.
+- `Glass`: light frosted panel (75% white, blur, slate-300 border), for floating over photos on light backgrounds (the banner's floating cards). Keep small text inside it slate-600 or darker.
 
 ## Typography
 
@@ -42,8 +42,8 @@ Token: `EASE_OUT = [0.22, 1, 0.36, 1]` in `src/app/utils/motion.ts`. Add new mot
 
 | Component | Props | Notes |
 |---|---|---|
-| `ABWButton` (`components/Button`) | `type: ButtonType` (`Primary`, `Secondary`, `Tertiary`, `IconButton`), `onClick`, `disabled`, `className` | Legacy. `type` is the variant, not the HTML type. Primary: orange-400 fill with a slate-950 label (about 8:1), white hover sweep, label orange-700 on hover. Secondary: orange-400 outline and label for dark backgrounds, label slate-950 on the orange hover sweep. The inner button removes focus outlines, so prefer `ButtonLink` for calls to action that navigate. |
-| `ButtonLink` (`components/ButtonLink`) | `href`, `children`, `external?` (`false`), `className` | A real `<a>` styled as the Primary button (classes shared through `components/Button/styles.ts`), with a visible focus ring and the Secondary button's 1px orange-400 border, which keeps its edge visible on hover over light backgrounds. `external` opens a new tab with `noopener noreferrer` and adds the sr-only new-tab note. |
+| `ABWButton` (`components/Button`) | `type: ButtonType` (`Primary`, `Secondary`, `Tertiary`, `IconButton`), `onClick`, `disabled`, `className` | Legacy. `type` is the variant, not the HTML type. Primary: orange-400 fill and 1px border with a slate-950 label (about 8:1), white hover sweep, label orange-700 on hover. Secondary: orange-400 outline and label for dark backgrounds, label slate-950 on the orange hover sweep. The inner button removes focus outlines, so prefer `ButtonLink` for calls to action that navigate. |
+| `ButtonLink` (`components/ButtonLink`) | `href`, `children`, `external?` (`false`), `className` | A real `<a>` styled as the Primary button (classes shared through `components/Button/styles.ts`), with a visible focus ring. The shared Primary classes include a 1px orange-400 border, which keeps the edge visible on hover over light backgrounds. `external` opens a new tab with `noopener noreferrer` and adds the sr-only new-tab note. |
 | `ABWLink` (`components/Link`) | `href`, `target`, `title`, `children: ReactElement` | Legacy link wrapper. |
 
 For a call-to-action link, use `ButtonLink` so it matches the site's other buttons (see `features/Milestones/components/NowCard`). Never wrap a `<button>` in a link.
