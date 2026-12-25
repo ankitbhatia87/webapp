@@ -51,10 +51,11 @@ For a call-to-action link, use `ButtonLink` so it matches the site's other butto
 ## Other
 
 - `Image` (`src`, `alt`, `className`), `Icons` (`parentClassName`, `className`, `width`, `height`), `Loader`, and `AuthProvider` (next-auth session provider in the root layout).
-- `V1Chrome` wraps V1 routes with the `Header` and `Footer` features. V2 routes skip it.
+- `V1Chrome` wraps V1 routes with the `Navigation` and `Footer` features. V2 routes skip it. `Navigation` is a right-side icon rail from lg and a floating menu button with a full-screen `<dialog>` menu below; its items live in `features/Navigation/data.tsx`. A new section that should appear in the menu needs an entry in `SECTIONS` there (its `id` must match the section's element id).
 
 ## Hooks (`src/app/hooks/`)
 
+- `useActiveSection(ids): string | null` is a scroll-spy: the id of the listed section crossing the middle of the viewport, keeping the last one between sections. Used by `Navigation` to highlight the current item.
 - `useMediaQuery(query): boolean` is hydration-safe: it reports `false` on the server and on the first client render. Never read the viewport during render instead (the old `utils/match-media` did, and caused the Banner hydration error fixed in ABP-10).
 
 ## Feature examples to copy from
