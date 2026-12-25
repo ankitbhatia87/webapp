@@ -1,7 +1,7 @@
 'use client';
 
 import { usePathname } from 'next/navigation';
-import Header from '../features/Header';
+import Navigation from '../features/Navigation';
 import Footer from '../features/Footer';
 
 export default function V1Chrome({ children }: { children: React.ReactNode }) {
@@ -13,11 +13,11 @@ export default function V1Chrome({ children }: { children: React.ReactNode }) {
     return <>{children}</>;
   }
 
-  // For v1 routes, render with header and footer
+  // For v1 routes, render with the navigation and footer
   return (
     <div className="w-full grid">
-      <Header />
-      <main id="pages" className="pt-10">{children}</main>
+      <Navigation />
+      <main id="pages">{children}</main>
       <Footer />
     </div>
   );
