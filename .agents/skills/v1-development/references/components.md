@@ -42,7 +42,7 @@ Token: `EASE_OUT = [0.22, 1, 0.36, 1]` in `src/app/utils/motion.ts`. Add new mot
 
 | Component | Props | Notes |
 |---|---|---|
-| `ABWButton` (`components/Button`) | `type: ButtonType` (`Primary`, `Secondary`, `Tertiary`, `IconButton`), `onClick`, `disabled`, `className` | Legacy. `type` is the variant, not the HTML type. Primary and Secondary use orange-400, which fails contrast on white, and outlines are removed. Improve it before using it on light sections. |
+| `ABWButton` (`components/Button`) | `type: ButtonType` (`Primary`, `Secondary`, `Tertiary`, `IconButton`), `onClick`, `disabled`, `className` | Legacy. `type` is the variant, not the HTML type. Primary: orange-400 fill with a slate-950 label (about 8:1), white hover sweep, label orange-700 on hover. Secondary: orange-400 outline and label for dark backgrounds, label slate-950 on the orange hover sweep. The inner button removes focus outlines, so prefer `ButtonLink` for calls to action that navigate. |
 | `ButtonLink` (`components/ButtonLink`) | `href`, `children`, `external?` (`false`), `className` | A real `<a>` styled as the Primary button (classes shared through `components/Button/styles.ts`), with a visible focus ring and the Secondary button's 1px orange-400 border, which keeps its edge visible on hover over light backgrounds. `external` opens a new tab with `noopener noreferrer` and adds the sr-only new-tab note. |
 | `ABWLink` (`components/Link`) | `href`, `target`, `title`, `children: ReactElement` | Legacy link wrapper. |
 
