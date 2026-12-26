@@ -131,7 +131,7 @@ src/app/
 ## 6. Accessibility, performance and security
 
 **Reach (accessibility)**
-- Each section is `<section id="…" aria-labelledby={HEADING_ID} className="scroll-mt-20 …">` (via `Reveal as={RevealElement.Section}`). `SectionHeader` puts that id on its h2.
+- Each section is `<section id="…" aria-labelledby={HEADING_ID}>` (via `Reveal as={RevealElement.Section}`). `SectionHeader` puts that id on its h2. Don't add a scroll offset (`scroll-mt-*`): nothing is fixed over the top of the page, so menu links should land exactly on the section (ABP-31).
 - The page has one h1 (the banner). Heading levels follow the outline: `Heading`'s `as` sets the level and `variant` sets the look.
 - Use semantic markup: `ul`/`ol`/`li` for lists, `<time dateTime>` for dates, `<button>` for actions and `<a>` for navigation.
 - Hide decoration from screen readers: `aria-hidden` on purely visual elements, and `GradientText decorative` for ornamental letters.

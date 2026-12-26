@@ -29,7 +29,7 @@ const Milestones: FC = (): ReactElement => {
       amount={0}
       id="milestones"
       aria-labelledby={HEADING_ID}
-      className="relative scroll-mt-20 bg-slate-100 px-6 pb-32 pt-16 lg:px-32 lg:pb-40 lg:pt-24"
+      className="relative bg-slate-100 px-6 pb-32 pt-16 lg:px-32 lg:pb-40 lg:pt-24"
     >
       <div className="mx-auto max-w-5xl">
         <SectionHeader

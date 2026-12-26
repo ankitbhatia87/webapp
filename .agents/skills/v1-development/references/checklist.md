@@ -15,7 +15,7 @@ Go through this before reporting a V1 change as finished. In your report, list a
 
 ## R: Reach (responsive and accessible)
 - [ ] It looks right at 390, 1024 and 1440 px, with no horizontal scroll at 320 px.
-- [ ] The section has `id`, `aria-labelledby` and `scroll-mt-20`. Heading levels follow the outline.
+- [ ] The section has `id` and `aria-labelledby`, and no `scroll-mt-*` offset. Heading levels follow the outline.
 - [ ] Lists, times, buttons and links use semantic elements. Decoration is `aria-hidden`.
 - [ ] Nothing is hover-only. Everything works by keyboard, focus is visible (orange-700 ring), and the tab order is logical.
 - [ ] Text passes WCAG AA contrast: orange-700 for small orange text, `GradientText` `OnLight` on light backgrounds.

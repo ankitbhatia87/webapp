@@ -45,7 +45,7 @@ const Work: FC = (): ReactElement => {
       amount={0}
       id="work"
       aria-labelledby={HEADING_ID}
-      className="relative scroll-mt-20 bg-white px-6 py-16 lg:px-32 lg:py-24"
+      className="relative bg-white px-6 py-16 lg:px-32 lg:py-24"
     >
       <div className="mx-auto max-w-7xl">
         <SectionHeader
