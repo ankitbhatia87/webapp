@@ -1,86 +1,75 @@
-# Ankit Bhatia - Portfolio Website
+# Ankit Bhatia – Portfolio
 
-A modern, high-performance portfolio website built with Next.js 16, TypeScript, and Tailwind CSS v4.
+Personal portfolio and photography site, built with Next.js (App Router), TypeScript and Tailwind CSS.
 
-## ✨ Features
+## What's in it
 
-- **Next.js 16.1.6** with App Router
-- **TypeScript** for type safety
-- **Tailwind CSS v4** with CSS-based configuration
-- **Framer Motion** for smooth animations
-- **Responsive Design** - Mobile-first approach
-- **Performance Optimized** - Static generation & code splitting
-- **Custom Fonts** - Poppins, Glorify, Euclid Circular B
-- **Modern UI Components** - Buttons, Cards, Timeline, etc.
+- **Portfolio (V1, served at `/`):** a single page with a full-height banner, a scrolling highlights band, the PUREST engineering principles, skills, work highlights and a milestones timeline.
+- **Navigation:** a right-side icon rail on desktop (with a scroll-spy that highlights the section in view) and a full-screen menu on smaller screens.
+- **Photography (`/photography`):** a filterable gallery with a lightbox. Photos are managed from a private, sign-in-protected admin area and stored in Vercel Blob.
+- **V2 (`/v2`):** an experimental redesign, kept separate from V1.
 
-## 📦 Getting Started
+The site aims for WCAG 2.1 AA: real links and buttons, visible focus, keyboard-friendly dialogs, sufficient colour contrast and respect for `prefers-reduced-motion`.
 
-First, install dependencies:
+## Tech stack
+
+| | |
+|---|---|
+| Framework | Next.js 16.5 (App Router, Turbopack) |
+| UI | React 19 |
+| Language | TypeScript 5 |
+| Styling | Tailwind CSS 4 (CSS-based configuration in `src/app/globals.css`) |
+| Motion | Framer Motion 12 |
+| Auth | NextAuth (credentials, admin only) |
+| Storage | Vercel Blob (photos and résumé) |
+| Fonts | Outfit and Geist via `next/font`; Poppins and Euclid Circular B self-hosted |
+| Linting | ESLint 9 |
+
+## Getting started
 
 ```bash
 npm install
-```
-
-Then, run the development server:
-
-```bash
+cp .env.example .env.local   # then fill in your own values
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000.
 
-## 🏗️ Project Structure
+`.env.example` lists every environment variable the app reads. Real values belong only in `.env.local`, which is git-ignored. Without the storage variables the site still runs: the gallery is empty and the résumé falls back to `public/pdf/resume.pdf`.
 
-```
-webapp-next/
-├── src/
-│   └── app/
-│       ├── components/      # Reusable UI components
-│       ├── features/        # Feature-specific components
-│       ├── utils/          # Utilities and hooks
-│       ├── page.tsx        # Home page
-│       ├── layout.tsx      # Root layout
-│       └── globals.css     # Global styles
-├── public/
-│   ├── fonts/             # Custom fonts
-│   ├── images/            # Images
-│   └── pdf/               # CV/Resume
-└── package.json
-
-```
-
-## 🛠️ Tech Stack
-
-- **Framework**: Next.js 16.1.6
-- **Language**: TypeScript 5
-- **Styling**: Tailwind CSS 4.1.18
-- **Animations**: Framer Motion 12.33.0
-- **Linting**: ESLint 9
-
-## 📝 Available Scripts
+## Scripts
 
 ```bash
-npm run dev      # Start development server
-npm run build    # Build for production
-npm run start    # Start production server
-npm run lint     # Run ESLint
+npm run dev     # development server
+npm run build   # production build
+npm run start   # serve the production build
+npm run lint    # ESLint
 ```
 
-## 🚀 Deploy on Vercel
+## Project structure
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new).
-
-### Quick Deploy
-```bash
-npm i -g vercel
-vercel
+```
+src/
+├── app/
+│   ├── page.tsx          # V1 home page: mounts the sections in order
+│   ├── layout.tsx        # root layout, fonts, metadata
+│   ├── globals.css       # Tailwind theme tokens and global styles
+│   ├── components/       # shared UI atoms (Button, Card, Heading, Reveal, …)
+│   ├── features/         # one folder per page section (Banner, Navigation, Work, …)
+│   ├── hooks/            # shared hooks (useMediaQuery, useActiveSection)
+│   ├── utils/            # helpers and motion tokens
+│   ├── photography/      # gallery page
+│   ├── admin/            # gallery management (sign-in required)
+│   ├── api/              # route handlers (photos, résumé, auth)
+│   └── v2/               # experimental redesign
+└── lib/                  # auth helpers and shared types
+public/                   # fonts, images, fallback résumé
 ```
 
+## Contributing conventions
 
-## 📄 License
+V1 follows an atomic component structure (props in `interface.ts`, variants in `enum.ts`, content in `data.ts`) with accessibility and performance checks before every change. The full guide, including the component catalogue and the definition of done, is in [`.agents/skills/v1-development`](.agents/skills/v1-development/SKILL.md).
 
-© Ankit Bhatia - All rights reserved
+## License
 
-## 🤝 Contact
-
-For any queries, feel free to reach out!
+© Ankit Bhatia. All rights reserved.
