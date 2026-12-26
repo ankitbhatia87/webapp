@@ -13,7 +13,8 @@ const STACK_STEP_REM = 1.5;
  * One project: its visual card, then its details.
  *
  * On phones the two sit one after the other, from md side by side. From xl the item is sticky, each
- * one a little lower than the last, so the cards pile up as you scroll; its
+ * one a little lower than the last, starting just under the pinned section
+ * heading (`--work-head`), so the cards pile up as you scroll; its
  * details become screen-reader only, because the DetailsPanel shows them
  * beside the stack. The item reports whether it crosses the middle of the
  * viewport so the panel knows which project is on top.
@@ -27,7 +28,7 @@ const WorkItem: FC<WorkItemProps> = ({ highlight, index, total, onInViewChange }
   }, [index, inView, onInViewChange]);
 
   return (
-    <li ref={ref} className="md:grid md:grid-cols-2 md:gap-6 xl:sticky xl:block" style={{ top: `calc(7rem + ${index * STACK_STEP_REM}rem)` }}>
+    <li ref={ref} className="md:grid md:grid-cols-2 md:gap-6 xl:sticky xl:block" style={{ top: `calc(var(--work-head) + ${index * STACK_STEP_REM}rem)` }}>
       <WorkVisual highlight={highlight} index={index} total={total} />
       <WorkDetails
         highlight={highlight}

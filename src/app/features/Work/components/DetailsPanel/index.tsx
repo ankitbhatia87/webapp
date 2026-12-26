@@ -15,7 +15,7 @@ import { DetailsPanelProps } from "./interface";
 const DetailsPanel: FC<DetailsPanelProps> = ({ highlights, activeIndex }: DetailsPanelProps): ReactElement => (
   <div
     aria-hidden
-    className="sticky top-28 flex min-h-[37.5rem] flex-col justify-between gap-6 rounded-2xl border border-slate-200 bg-white p-8 shadow-sm"
+    className="sticky top-[var(--work-head)] flex min-h-[min(37.5rem,calc(100dvh-var(--work-head)-1rem))] flex-col justify-between gap-5 rounded-2xl border border-slate-200 bg-white px-8 py-7 shadow-sm"
   >
     <div className="grid grow">
       {highlights.map((highlight, index) => (

@@ -9,7 +9,11 @@ import { WorkVisualProps } from "./interface";
  * GradientText's on-light tone), over a light dot grid and the company's
  * initial as a large outlined letter.
  *
- * The upward shadow keeps each card's top edge visible when they stack. The
+ * The upward shadow keeps each card's top edge visible when they stack. From
+ * xl its height is `--work-card-h` (set on the Work section): at most 37.5rem,
+ * and no taller than the screen leaves below the pinned heading minus 4rem for
+ * the two stack steps above the last card and a small gap, so the whole stack
+ * stays in view on shorter laptops. The
  * h3 names the project for screen readers; the counter and decoration are
  * hidden from them.
  */
@@ -17,7 +21,7 @@ const WorkVisual: FC<WorkVisualProps> = ({ highlight, index, total }: WorkVisual
   const [headline, ...others] = highlight.metrics;
 
   return (
-    <div className="relative flex min-h-[22rem] flex-col justify-between gap-10 overflow-hidden rounded-2xl border border-slate-200 bg-white p-6 shadow-[0_-10px_30px_-18px_rgba(15,23,42,0.18)] sm:min-h-[26rem] sm:p-10 md:h-full md:min-h-[24rem] md:p-8 xl:h-[37.5rem] xl:p-10">
+    <div className="relative flex min-h-[22rem] flex-col justify-between gap-10 overflow-hidden rounded-2xl border border-slate-200 bg-white p-6 shadow-[0_-10px_30px_-18px_rgba(15,23,42,0.18)] sm:min-h-[26rem] sm:p-10 md:h-full md:min-h-[24rem] md:p-8 xl:h-[var(--work-card-h)] xl:p-10">
       {/* Decoration: a dot grid that fades out towards the metric, and the company initial as a large outlined letter. */}
       <span
         aria-hidden
