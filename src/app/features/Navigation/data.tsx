@@ -1,5 +1,5 @@
 import { ReactElement, ReactNode } from "react";
-import { AdobeStockLogo, GitHubLogo, InstagramLogo, LinkedInLogo } from "@/app/components/Icons";
+import { AdobeStockLogo, InstagramLogo, LinkedInLogo } from "@/app/components/Icons";
 import { NavItem } from "./interface";
 
 /** A 20px line icon drawn in the current text colour. Decorative. */
@@ -86,13 +86,6 @@ export const PHOTOGRAPHY_ITEM: NavItem = {
 
 /** Profiles linked from the developer pages. The CV link is added at runtime. */
 export const DEVELOPER_LINKS: NavItem[] = [
-  {
-    id: "github",
-    label: "GitHub",
-    href: "https://github.com/ankitbhatia87/webapp",
-    icon: <GitHubLogo width={18} height={18} />,
-    external: true
-  },
   {
     id: "linkedin",
     label: "LinkedIn",

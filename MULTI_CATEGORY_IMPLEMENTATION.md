@@ -53,7 +53,7 @@ export interface PhotoItem {
 ## Usage
 
 ### Upload Photos with Multiple Categories
-1. Go to `/admin`
+1. Open the admin area (sign-in required)
 2. Select multiple categories
 3. Choose image files
 4. Click "Upload to X categories"
