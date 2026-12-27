@@ -3,8 +3,8 @@ import { TextVariant } from "./enum";
 import { TextProps } from "./interface";
 
 const VARIANT_CLASSES: Record<TextVariant, string> = {
-  [TextVariant.Lead]: "font-euclidCircularBLight text-lg leading-relaxed text-slate-600",
-  [TextVariant.Body]: "leading-relaxed text-slate-600"
+  [TextVariant.Lead]: "font-euclidCircularBLight text-lg leading-relaxed text-ink-body",
+  [TextVariant.Body]: "leading-relaxed text-ink-body"
 };
 
 const Text: FC<TextProps> = ({

@@ -11,14 +11,14 @@ Go through this before reporting a V1 change as finished. In your report, list a
 ## U: User-centric
 - [ ] The content reads well and is accurate. Copy lives in `data.ts`, not in JSX.
 - [ ] It fits the page story: the section is mounted in the right place in `page.tsx`, and its background differs from both neighbours.
-- [ ] It's light-themed, and the banner's look is unchanged unless the owner asked.
+- [ ] It uses theme tokens (no fixed light or dark shades) and looks right in both the light and dark theme. The banner's look is unchanged unless the owner asked.
 
 ## R: Reach (responsive and accessible)
 - [ ] It looks right at 390, 1024 and 1440 px, with no horizontal scroll at 320 px.
 - [ ] The section has `id` and `aria-labelledby`, and no `scroll-mt-*` offset. Heading levels follow the outline.
 - [ ] Lists, times, buttons and links use semantic elements. Decoration is `aria-hidden`.
-- [ ] Nothing is hover-only. Everything works by keyboard, focus is visible (orange-700 ring), and the tab order is logical.
-- [ ] Text passes WCAG AA contrast: orange-700 for small orange text, `GradientText` `OnLight` on light backgrounds.
+- [ ] Nothing is hover-only. Everything works by keyboard, focus is visible (`outline-accent` ring), and the tab order is logical.
+- [ ] Text passes WCAG AA contrast in both themes: `text-accent` for small orange text, `GradientText` `OnLight` for large gradient text.
 - [ ] Content still appears with `prefers-reduced-motion: reduce`.
 - [ ] External links have `rel="noopener noreferrer"` and an sr-only new-tab note.
 - [ ] `npm run reach` is clean, if the script exists.

@@ -22,7 +22,7 @@ const Skills: FC = (): ReactElement => {
       amount={0}
       id="skills"
       aria-labelledby={HEADING_ID}
-      className="relative overflow-x-clip bg-white px-6 py-16 lg:px-32 lg:py-24"
+      className="relative overflow-x-clip bg-page px-6 py-16 lg:px-32 lg:py-24"
     >
       <div ref={contentRef} className="mx-auto max-w-7xl">
         <SectionHeader

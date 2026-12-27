@@ -10,24 +10,24 @@ If something here is out of date, the source file is the truth. Update this cata
 |---|---|---|
 | `Card` | `variant?: CardVariant` (`Elevated`), `className`, plus Framer `initial` / `whileInView` / `transition` | Any boxed content. Renders a `motion.div`. |
 | `SectionHeader` | `eyebrow: string`, `title: ReactNode`, `description?: ReactNode`, `headingId: string`, `className` | Opens every section: eyebrow, h2 Display heading and lead paragraph, rising in on scroll. |
-| `CodeWindow` | `children` (pre-highlighted spans), `className` | Faux editor window (light; syntax spans use 700 shades). Used in the banner. |
+| `CodeWindow` | `children` (pre-highlighted spans), `className` | Faux editor window. Colour its syntax spans with theme tokens (`text-accent`, `text-accent-gold`, `text-success`, `text-ink-body`). Used in the banner. |
 | `Dialog` | `open`, `onClose`, `children`, `ariaLabel?` / `ariaLabelledBy?` | Accessible modal on native `<dialog>`: focus trap, Escape, focus return. Children draw the overlay and panel. |
 | `Lightbox` | `photos`, `currentIndex`, `isOpen`, `onClose`, `onNext`, `onPrev` | Photo viewer (photography page). |
 
 `CardVariant`:
-- `Elevated`: white with a strong shadow (the original V1 card).
-- `Outlined`: white with a light border and soft shadow, and an orange border on hover. **The default choice for light sections.**
-- `Glass`: light frosted panel (75% white, blur, slate-300 border), for floating over photos on light backgrounds (the banner's floating cards). Keep small text inside it slate-600 or darker.
+- `Elevated`: `surface` with a strong shadow (the original V1 card).
+- `Outlined`: `surface` with a light border and soft shadow, and an orange border on hover. **The default choice for sections.**
+- `Glass`: frosted panel (`glass` fill: 75% white in light, 85% surface in dark; blur; `line-strong` border), for floating over photos (the banner's floating cards). Keep small text inside it `ink-body` or stronger.
 
 ## Typography
 
 | Component | Props (defaults) | Notes |
 |---|---|---|
-| `Heading` | `variant: HeadingVariant` (required), `as?: "h1"–"h4"` (`h2`), `id?`, `className` | `Display`: Outfit, 4xl → 6xl, slate-900, for section titles. `Title`: Poppins Medium xl, for cards. The look is independent of the level. |
-| `Text` | `variant?: TextVariant` (`Body`), `className` | Renders a `<p>`. `Lead`: Euclid light, lg, slate-600. `Body`: slate-600, relaxed. |
-| `Eyebrow` | `children`, `className` | Small uppercase orange-700 label (passes AA on light backgrounds). |
-| `GradientText` | `tone?: GradientTone` (`OnLight`), `decorative?: boolean` (`false`), `className` | Inline gradient span. `OnLight`: bright orange → amber-600, for light backgrounds. `Brand`: orange → yellow, for dark backgrounds only. `decorative` sets `aria-hidden`. |
-| `Tag` | `tone?: TagTone` (`Accent`), `className` | Rounded pill label. `Accent`: orange-700 on orange-50. `Neutral`: slate-600 on slate-50. Both pass AA. |
+| `Heading` | `variant: HeadingVariant` (required), `as?: "h1"–"h4"` (`h2`), `id?`, `className` | `Display`: Outfit, 4xl → 6xl, `ink`, for section titles. `Title`: Poppins Medium xl, for cards. The look is independent of the level. |
+| `Text` | `variant?: TextVariant` (`Body`), `className` | Renders a `<p>`. `Lead`: Euclid light, lg, `ink-body`. `Body`: `ink-body`, relaxed. |
+| `Eyebrow` | `children`, `className` | Small uppercase `accent` label (passes AA in both themes). |
+| `GradientText` | `tone?: GradientTone` (`OnLight`), `decorative?: boolean` (`false`), `className` | Inline gradient span. `OnLight`: bright orange → amber-600, passes in both themes (the default). `Brand`: orange → yellow, for always-dark backgrounds only. `decorative` sets `aria-hidden`. |
+| `Tag` | `tone?: TagTone` (`Accent`), `className` | Rounded pill label. `Accent`: `accent` on `accent-soft`. `Neutral`: `ink-body` on `page-subtle`. Both pass AA in both themes. |
 
 ## Motion
 

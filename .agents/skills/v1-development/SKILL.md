@@ -1,6 +1,6 @@
 ---
 name: v1-development
-description: Use for any new development on the webapp-next portfolio's V1 site (served at `/`), including new sections or features, components, copy and content changes, styling, animation, bug fixes and refactors anywhere under src/app outside src/app/v2. Covers the ticket → branch → build → verify → PR workflow, where files go, the atomic component conventions, light-theme and WCAG contrast rules, motion rules, and the PUREST definition of done. Do not use for V2 (src/app/v2) unless the user explicitly asks for V2 work.
+description: Use for any new development on the webapp-next portfolio's V1 site (served at `/`), including new sections or features, components, copy and content changes, styling, animation, bug fixes and refactors anywhere under src/app outside src/app/v2. Covers the ticket → branch → build → verify → PR workflow, where files go, the atomic component conventions, light/dark theme tokens and WCAG contrast rules, motion rules, and the PUREST definition of done. Do not use for V2 (src/app/v2) unless the user explicitly asks for V2 work.
 metadata:
   project: webapp-next
 ---
@@ -110,14 +110,22 @@ src/app/
 
 ## 4. Visual design
 
-- **Light theme first.** New sections use light backgrounds. Alternate `bg-white`, `bg-slate-50` and `bg-slate-100` so neighbouring sections separate. Text colours: `text-slate-900` for headings, `text-slate-600` for body, `text-slate-500` for muted. Light/dark theming is deferred to ABP-13. The banner is light too since ABP-29 (dotted slate-100 texture, frosted light floating cards); ask before changing its look.
+- **Light and dark themes (ABP-13).** V1 follows the visitor's system theme (`prefers-color-scheme`). Colour with the theme tokens in `globals.css` (`:root` holds the light and dark values, `@theme` exposes them), never with fixed light or dark shades, so one set of classes works in both themes:
+  - Section backgrounds: alternate `bg-page`, `bg-page-subtle` and `bg-page-muted` so neighbouring sections separate.
+  - Cards and panels: `bg-surface`; chips and hover fills: `bg-chip`; frosted over photos: `bg-glass`.
+  - Text: `text-ink` for headings, `text-ink-body` for body, `text-ink-muted` for muted, `text-ink-secondary` between ink and body, `text-ink-faint` for decoration only.
+  - Borders: `border-line`, `border-line-strong`.
+  - Orange: `text-accent` for small orange text and focus rings; `bg-accent-soft`, `bg-accent-tint`, `border-accent-line`, `border-accent-line-strong` for soft fills and borders. Code syntax and good results: `text-accent-gold`, `text-success`.
+  - Colours that don't change between themes stay as plain classes: the orange-400 buttons with slate-950 labels, the brand gradient (`from-brignt-orange to-amber-600`), and the photography page, Lightbox and footer, which are dark by design.
+  - New colour need? Add a token with a light and a dark value (check both for contrast) rather than a one-off shade.
+  - Check every change in both themes (emulate `prefers-color-scheme`). The banner (dotted texture, frosted floating cards) follows the theme; ask before changing its look.
 - **Section shell:** `px-6 py-16 lg:px-32 lg:py-24`, with content in `mx-auto max-w-7xl` (or `max-w-5xl` for narrow, reading-heavy content), opened by `SectionHeader`. See `references/templates.md`.
 - **Typography comes from atoms.** Don't use raw font classes. `Heading` Display (Outfit, `font-display`) titles sections and `Heading` Title (Poppins Medium) titles cards. `Text` Lead and Body set paragraphs, and `Eyebrow` sets labels.
 - **Brand colours:** `brignt-orange` (#f83600; the misspelling *is* the token name, so use it as spelled), `bright-yellow` (#facc22) and `custom-orange` (#FF9900), defined in `globals.css` `@theme`.
-- **Contrast on light backgrounds (WCAG AA):**
-  - Small orange text: `text-orange-700`. `orange-400` fails on white.
-  - Large gradient text: `GradientText` with its default `OnLight` tone (bright orange → amber-600). The `Brand` tone (orange → yellow) is for dark backgrounds only.
-  - Tags: `Tag` tones `Accent` and `Neutral`, which both pass for small text.
+- **Contrast (WCAG AA) in both themes:**
+  - Small orange text: `text-accent` (orange-700 in light, orange-400 in dark). Raw `orange-400` fails on white.
+  - Large gradient text: `GradientText` with its default `OnLight` tone (bright orange → amber-600), which passes on every page and surface colour in both themes. The `Brand` tone (orange → yellow) is for always-dark backgrounds only.
+  - Tags: `Tag` tones `Accent` and `Neutral`, which both pass for small text in both themes.
 - **Responsive, mobile-first.** Lay out for 390 px first, then add `sm:`, `md:`, `lg:` and `xl:`. Typical grid: `grid gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6`. Check 390, 1024 and 1440 px.
 
 ## 5. Motion
@@ -136,7 +144,7 @@ src/app/
 - Use semantic markup: `ul`/`ol`/`li` for lists, `<time dateTime>` for dates, `<button>` for actions and `<a>` for navigation.
 - Hide decoration from screen readers: `aria-hidden` on purely visual elements, and `GradientText decorative` for ornamental letters.
 - **Nothing may be hover-only.** Content and actions must work by touch, keyboard and screen reader.
-- Show focus: `focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-700`. Never remove an outline without giving a replacement.
+- Show focus: `focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent`. Never remove an outline without giving a replacement.
 - External links: `target="_blank" rel="noopener noreferrer"` plus `<span className="sr-only">(opens in a new tab)</span>`.
 - Modals: use the `Dialog` atom (native `<dialog>`, with focus trap and focus return).
 
@@ -194,7 +202,7 @@ npm run build
 ```
 
 Then look at the change in the running app (`npm run dev`, http://localhost:3000):
-- Take screenshots at **1440, 1024 and 390 px**. For refactors that should change nothing visible, compare before and after; they should be pixel-identical.
+- Take screenshots at **1440, 1024 and 390 px**, in both the light and dark theme (emulate `prefers-color-scheme`: DevTools > Rendering, or Playwright's `colorScheme`). For refactors that should change nothing visible, compare before and after; they should be pixel-identical.
 - Tab through the new UI by keyboard and confirm the focus is visible and the order makes sense.
 - Emulate `prefers-reduced-motion: reduce` and confirm the content still appears.
 - If `npm run reach` exists (the PUREST+ Reach accessibility checker; it needs the dev server running), run it and fix what it reports. A missing script isn't a failure.
@@ -212,6 +220,6 @@ Finish with `references/checklist.md`.
 ## 10. Ask first, or leave alone
 
 - **ABP-14 design-system next steps are parked:** colour tokens, a `cn()` helper, a barrel export, a component catalogue page and visual-regression tests. Keep building from the existing atoms, but don't start these unless the user asks.
-- Dark theme (ABP-13), restyling the banner, any V2 change, new dependencies, deploys, merging PRs.
+- A manual theme toggle (ABP-13 follows the system theme only), restyling the banner, any V2 change, new dependencies, deploys, merging PRs.
 
 When you finish, suggest improvements you noticed but did not make. The owner welcomes them, and they can become new tickets in the `<KEY>` project.

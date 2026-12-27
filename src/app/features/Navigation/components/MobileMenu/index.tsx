@@ -12,8 +12,8 @@ const MENU_ID = "mobile-menu";
 const DESKTOP_QUERY = "(min-width: 1024px)";
 
 const ROUND_BUTTON =
-  "flex items-center justify-center rounded-full bg-white text-slate-700 shadow-md ring-1 ring-slate-200 transition-colors hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-700";
-const FOCUS_RING = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-700";
+  "flex items-center justify-center rounded-full bg-surface text-ink-secondary shadow-md ring-1 ring-line transition-colors hover:bg-chip focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
+const FOCUS_RING = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
 
 /**
  * Navigation below lg: a round menu button floating top right opens a
@@ -52,7 +52,7 @@ const MobileMenu: FC<MobileMenuProps> = ({ items, links, activeId }: MobileMenuP
         id={MENU_ID}
         ref={dialogRef}
         aria-label="Menu"
-        className="m-0 h-dvh max-h-none w-full max-w-none border-0 bg-white p-0 text-slate-900 transition-[translate] duration-300 open:flex open:flex-col starting:open:-translate-x-full motion-reduce:transition-none"
+        className="m-0 h-dvh max-h-none w-full max-w-none border-0 bg-page p-0 text-ink transition-[translate] duration-300 open:flex open:flex-col starting:open:-translate-x-full motion-reduce:transition-none"
       >
         <div className="flex items-center justify-between px-6 py-4">
           <p className="font-display text-2xl font-semibold">Menu</p>
@@ -72,15 +72,15 @@ const MobileMenu: FC<MobileMenuProps> = ({ items, links, activeId }: MobileMenuP
                     href={item.href}
                     onClick={close}
                     aria-current={active ? (item.id === PHOTOGRAPHY_ITEM.id ? "page" : "location") : undefined}
-                    className={`flex items-center gap-4 rounded-2xl px-2 py-2 text-lg transition-colors hover:bg-slate-50 ${FOCUS_RING}`}
+                    className={`flex items-center gap-4 rounded-2xl px-2 py-2 text-lg transition-colors hover:bg-page-subtle ${FOCUS_RING}`}
                   >
                     <span
                       aria-hidden
-                      className={`flex size-11 items-center justify-center rounded-full ${active ? "bg-orange-400 text-slate-950" : "bg-slate-100 text-slate-600"}`}
+                      className={`flex size-11 items-center justify-center rounded-full ${active ? "bg-orange-400 text-slate-950" : "bg-chip text-ink-body"}`}
                     >
                       {item.icon}
                     </span>
-                    <span className={active ? "font-medium text-slate-900" : "text-slate-600"}>{item.label}</span>
+                    <span className={active ? "font-medium text-ink" : "text-ink-body"}>{item.label}</span>
                   </Link>
                 </li>
               );
@@ -88,7 +88,7 @@ const MobileMenu: FC<MobileMenuProps> = ({ items, links, activeId }: MobileMenuP
           </ul>
         </nav>
 
-        <div className="flex flex-wrap items-center gap-3 border-t border-slate-200 px-6 pb-[calc(1.5rem+env(safe-area-inset-bottom))] pt-5">
+        <div className="flex flex-wrap items-center gap-3 border-t border-line px-6 pb-[calc(1.5rem+env(safe-area-inset-bottom))] pt-5">
           <ul aria-label="Profiles" className="flex gap-3">
             {profiles.map((link) => (
               <li key={link.id}>

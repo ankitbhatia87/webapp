@@ -11,7 +11,7 @@ import FloatingCards from "./components/FloatingCards";
 const LINKEDIN_URL = "https://www.linkedin.com/in/bhatia87";
 
 /**
- * The light, full-height hero (dotted texture on slate-100): greeting,
+ * The full-height hero (dotted texture on the muted page colour): greeting,
  * rotating role text, call to action and portrait with frosted floating cards.
  *
  * The portrait slides in from the same 50px offset at every width. It used to
@@ -28,7 +28,7 @@ const Banner: FC = (): ReactElement => {
       id="banner"
       className="min-h-[30rem] pt-12 lg:pt-0 lg:min-h-dvh relative grid grid-flow-row overflow-hidden"
     >
-      <div className="absolute inset-0 z-0 h-full w-full bg-slate-100 bg-[radial-gradient(#e2e8f0_3px,transparent_1px)] [background-size:6px_6px]"></div>
+      <div className="absolute inset-0 z-0 h-full w-full bg-page-muted bg-[radial-gradient(var(--color-line)_3px,transparent_1px)] [background-size:6px_6px]"></div>
       <div className="grid justify-self-center max-w-screen-2xl w-full z-10 pt-8 xl:max-w-screen-xl lg:pl-14 lg:pr-24">
         <div className="flex flex-col items-end lg:flex-row lg:justify-center">
           <motion.div
