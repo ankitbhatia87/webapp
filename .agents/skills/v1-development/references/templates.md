@@ -81,7 +81,7 @@ const Example: FC = (): ReactElement => (
     amount={0}
     id="example"
     aria-labelledby={HEADING_ID}
-    className="relative bg-white px-6 py-16 lg:px-32 lg:py-24"
+    className="relative bg-page px-6 py-16 lg:px-32 lg:py-24"
   >
     <div className="mx-auto max-w-7xl">
       <SectionHeader
@@ -109,7 +109,7 @@ const Example: FC = (): ReactElement => (
 export default Example;
 ```
 
-Then mount it in `src/app/page.tsx` at its place in the page story. Pick a background (`bg-white`, `bg-slate-50` or `bg-slate-100`) that differs from both neighbours.
+Then mount it in `src/app/page.tsx` at its place in the page story. Pick a background (`bg-page`, `bg-page-subtle` or `bg-page-muted`) that differs from both neighbours.
 
 ## New atom: `src/app/components/Example/`
 
@@ -143,8 +143,8 @@ import { ExampleTone } from "./enum";
 import { ExampleProps } from "./interface";
 
 const TONE_CLASSES: Record<ExampleTone, string> = {
-  [ExampleTone.Accent]: "text-orange-700",
-  [ExampleTone.Neutral]: "text-slate-600"
+  [ExampleTone.Accent]: "text-accent",
+  [ExampleTone.Neutral]: "text-ink-body"
 };
 
 /** What it is, and when to reach for it instead of a similar atom. */

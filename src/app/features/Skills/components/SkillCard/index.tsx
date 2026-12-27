@@ -13,8 +13,8 @@ import { SkillCardProps } from "./interface";
 const SkillCard: FC<SkillCardProps> = ({ title, description, tags, icon, position }: SkillCardProps): ReactElement => (
   <Card variant={CardVariant.Outlined} className="flex h-full flex-col p-6 lg:p-7">
     <div className="flex items-start justify-between pb-6">
-      <span className="flex size-12 items-center justify-center rounded-xl bg-orange-50 text-orange-700">{icon}</span>
-      <span aria-hidden className="font-display font-semibold text-4xl leading-none text-slate-200">
+      <span className="flex size-12 items-center justify-center rounded-xl bg-accent-soft text-accent">{icon}</span>
+      <span aria-hidden className="font-display font-semibold text-4xl leading-none text-line">
         {String(position).padStart(2, "0")}
       </span>
     </div>

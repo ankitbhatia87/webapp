@@ -17,7 +17,7 @@ const TimelineTrack: FC<TimelineTrackProps> = ({ target }: TimelineTrackProps): 
   return (
     <div
       aria-hidden
-      className="absolute bottom-0 left-4 top-0 w-0.5 -translate-x-1/2 overflow-hidden rounded-full bg-slate-200 md:left-1/2"
+      className="absolute bottom-0 left-4 top-0 w-0.5 -translate-x-1/2 overflow-hidden rounded-full bg-line md:left-1/2"
     >
       <motion.div
         style={{ scaleY: reduceMotion ? 1 : scaleY }}

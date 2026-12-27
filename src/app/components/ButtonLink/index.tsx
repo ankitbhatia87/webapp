@@ -19,7 +19,7 @@ const ButtonLink: FC<ButtonLinkProps> = ({
   <a
     href={href}
     {...(external && { target: "_blank", rel: "noopener noreferrer" })}
-    className={`${PRIMARY_CLASSES} inline-block focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-700 ${className}`}
+    className={`${PRIMARY_CLASSES} inline-block focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${className}`}
   >
     <span aria-hidden className={PRIMARY_SWEEP_CLASSES} />
     <span className={PRIMARY_LABEL_CLASSES}>

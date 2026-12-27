@@ -32,7 +32,7 @@ const WorkItem: FC<WorkItemProps> = ({ highlight, index, total, onInViewChange }
       <WorkVisual highlight={highlight} index={index} total={total} />
       <WorkDetails
         highlight={highlight}
-        className="mt-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8 md:mt-0 xl:sr-only"
+        className="mt-4 rounded-2xl border border-line bg-surface p-6 shadow-sm sm:p-8 md:mt-0 xl:sr-only"
       />
     </li>
   );

@@ -5,12 +5,104 @@
   --foreground: #171717;
 }
 
+/*
+ * V1 colour themes. Components use the semantic colours in @theme below
+ * (bg-page, text-ink, border-line, text-accent, ...), never fixed light or
+ * dark shades, so one set of classes serves both themes. The light values
+ * are the slate/orange shades V1 was designed with; the dark values follow
+ * the visitor's system setting. Every text pairing meets WCAG AA in both.
+ * The --theme- prefix keeps these clear of V2's own --surface, --text, ...
+ *
+ * Colours that are the same in both themes stay as plain classes: the
+ * orange-400 buttons with slate-950 labels, the brand gradient, and the
+ * photography page and footer, which are dark by design.
+ */
+:root {
+  /* Section backgrounds, alternated so neighbouring sections separate. */
+  --theme-page: #ffffff; /* white */
+  --theme-page-subtle: var(--color-slate-50);
+  --theme-page-muted: var(--color-slate-100);
+  /* Cards and panels, plus the neutral fill for chips and hover states. */
+  --theme-surface: #ffffff; /* white */
+  --theme-chip: var(--color-slate-100);
+  --theme-glass: rgb(255 255 255 / 0.75); /* frosted card over a photo */
+  --theme-shadow: rgb(15 23 42 / 0.18); /* slate-900 */
+  /* Text, strongest to faintest. Faint is for decoration only. */
+  --theme-ink: var(--color-slate-900);
+  --theme-ink-secondary: var(--color-slate-700);
+  --theme-ink-body: var(--color-slate-600);
+  --theme-ink-muted: var(--color-slate-500);
+  --theme-ink-faint: var(--color-slate-400);
+  /* Borders and rules. */
+  --theme-line: var(--color-slate-200);
+  --theme-line-strong: var(--color-slate-300);
+  /* Orange for small text and focus rings, and its soft fills and borders. */
+  --theme-accent: var(--color-orange-700);
+  --theme-accent-soft: var(--color-orange-50);
+  --theme-accent-tint: var(--color-orange-100);
+  --theme-accent-line: var(--color-orange-200);
+  --theme-accent-line-strong: var(--color-orange-300);
+  /* Code highlighting and good results. */
+  --theme-accent-gold: var(--color-amber-700);
+  --theme-success: var(--color-green-700);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    /* Black and neutral greys (no blue tint), lightening from page to surface. */
+    --theme-page: #000000; /* black */
+    --theme-page-subtle: var(--color-neutral-950);
+    --theme-page-muted: #111111;
+    --theme-surface: var(--color-neutral-900);
+    --theme-chip: var(--color-neutral-800);
+    --theme-glass: rgb(23 23 23 / 0.85); /* surface; denser, so text holds over a light photo */
+    --theme-shadow: rgb(0 0 0 / 0.6);
+    --theme-ink: var(--color-neutral-100);
+    --theme-ink-secondary: var(--color-neutral-200);
+    --theme-ink-body: var(--color-neutral-300);
+    --theme-ink-muted: var(--color-neutral-400);
+    --theme-ink-faint: var(--color-neutral-500);
+    --theme-line: var(--color-neutral-800);
+    --theme-line-strong: var(--color-neutral-700);
+    --theme-accent: var(--color-orange-400);
+    --theme-accent-soft: color-mix(in oklab, var(--color-orange-400) 12%, transparent);
+    --theme-accent-tint: color-mix(in oklab, var(--color-orange-400) 20%, transparent);
+    --theme-accent-line: color-mix(in oklab, var(--color-orange-400) 30%, transparent);
+    --theme-accent-line-strong: color-mix(in oklab, var(--color-orange-400) 55%, transparent);
+    --theme-accent-gold: var(--color-amber-400);
+    --theme-success: var(--color-green-400);
+  }
+}
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
-  
+
+  /* Theme colours (see :root above). */
+  --color-page: var(--theme-page);
+  --color-page-subtle: var(--theme-page-subtle);
+  --color-page-muted: var(--theme-page-muted);
+  --color-surface: var(--theme-surface);
+  --color-chip: var(--theme-chip);
+  --color-glass: var(--theme-glass);
+  --color-shadow: var(--theme-shadow);
+  --color-ink: var(--theme-ink);
+  --color-ink-secondary: var(--theme-ink-secondary);
+  --color-ink-body: var(--theme-ink-body);
+  --color-ink-muted: var(--theme-ink-muted);
+  --color-ink-faint: var(--theme-ink-faint);
+  --color-line: var(--theme-line);
+  --color-line-strong: var(--theme-line-strong);
+  --color-accent: var(--theme-accent);
+  --color-accent-soft: var(--theme-accent-soft);
+  --color-accent-tint: var(--theme-accent-tint);
+  --color-accent-line: var(--theme-accent-line);
+  --color-accent-line-strong: var(--theme-accent-line-strong);
+  --color-accent-gold: var(--theme-accent-gold);
+  --color-success: var(--theme-success);
+
   /* Custom colors */
   --color-custom-orange: #FF9900;
   --color-brignt-orange: #f83600;
@@ -115,6 +207,18 @@ body {
   width: 100%;
   -webkit-text-size-adjust: 100%;
   -webkit-font-smoothing: antialiased;
+}
+
+/* V1 pages (main#pages) take the theme's page colours, and native parts
+   (scrollbars, form controls) follow the system theme too. Scoped so V2,
+   which styles its own body, is untouched. */
+html:has(main#pages) {
+  color-scheme: light dark;
+}
+
+body:has(main#pages) {
+  background: var(--color-page);
+  color: var(--color-ink);
 }
 
 /* V1 menu links jump to page sections: glide there unless the visitor asked

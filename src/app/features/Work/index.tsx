@@ -47,7 +47,7 @@ const Work: FC = (): ReactElement => {
       amount={0}
       id="work"
       aria-labelledby={HEADING_ID}
-      className="relative bg-white px-6 py-16 lg:px-32 lg:py-24 xl:[--work-card-h:min(37.5rem,calc(100dvh-var(--work-head)-4rem))] xl:[--work-head:13rem]"
+      className="relative bg-page px-6 py-16 lg:px-32 lg:py-24 xl:[--work-card-h:min(37.5rem,calc(100dvh-var(--work-head)-4rem))] xl:[--work-head:13rem]"
     >
       <div className="relative mx-auto max-w-7xl">
         {/*
@@ -61,7 +61,7 @@ const Work: FC = (): ReactElement => {
           The track ignores the pointer so it never blocks the cards.
         */}
         <div className="xl:pointer-events-none xl:absolute xl:inset-x-0 xl:-top-6 xl:h-[calc(100%+1.5rem-3rem-var(--work-card-h))]">
-          <div className="xl:pointer-events-auto xl:sticky xl:top-0 xl:bg-white xl:py-6">
+          <div className="xl:pointer-events-auto xl:sticky xl:top-0 xl:bg-page xl:py-6">
             <SectionHeader
               className="xl:pb-0"
               eyebrow="Work highlights"

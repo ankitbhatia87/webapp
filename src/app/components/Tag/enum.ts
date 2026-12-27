@@ -1,7 +1,7 @@
 export enum TagTone {
-  /** Orange-700 on orange-50: passes WCAG AA for small text. For highlights. */
+  /** Accent text on the soft accent fill: passes WCAG AA for small text in both themes. For highlights. */
   Accent = "accent",
-  /** Slate-600 on slate-50. For secondary labels. */
+  /** Body ink on the subtle page colour. For secondary labels. */
   Neutral = "neutral"
 }
 

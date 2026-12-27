@@ -9,11 +9,12 @@ import { CRAFT, STATEMENTS } from "./data";
 const HEADING_ID = "highlights-heading";
 
 /**
- * Outlined text. The slate-500 stroke keeps large text above 3:1 on slate-50.
+ * Outlined text. The muted-ink stroke keeps large text above 3:1 on the
+ * subtle page colour in both themes.
  * The row uses static Poppins Bold, not the Outfit variable font: variable
  * glyphs are built from overlapping contours, which a text stroke draws too.
  */
-const OUTLINED = "text-transparent [-webkit-text-stroke:1.5px_var(--color-slate-500)]";
+const OUTLINED = "text-transparent [-webkit-text-stroke:1.5px_var(--color-ink-muted)]";
 
 /**
  * "At a glance": two marquee rows between Skills and Milestones. Statements in
@@ -21,8 +22,8 @@ const OUTLINED = "text-transparent [-webkit-text-stroke:1.5px_var(--color-slate-
  *
  * Moving content must be stoppable (WCAG 2.2.2), so a quiet icon button in the
  * top right corner pauses and resumes both rows. It has no fill or border so it
- * doesn't compete with the text; the slate-500 icon still clears 3:1 on
- * slate-50, and the 36px hit area stays for touch. It comes first in the markup so
+ * doesn't compete with the text; the muted-ink icon still clears 3:1 on
+ * the subtle page colour, and the 36px hit area stays for touch. It comes first in the markup so
  * keyboard and screen-reader users reach it before the moving text; its
  * accessible name says what it will do next. Each row also pauses while the
  * pointer is over it. The heading is for screen readers only; sighted visitors
@@ -35,7 +36,7 @@ const Highlights: FC = (): ReactElement => {
   return (
     <section
       aria-labelledby={HEADING_ID}
-      className="relative border-y border-slate-200 bg-slate-50 pb-8 pt-14 md:pb-10 md:pt-16 motion-reduce:pt-8 motion-reduce:md:pt-10"
+      className="relative border-y border-line bg-page-subtle pb-8 pt-14 md:pb-10 md:pt-16 motion-reduce:pt-8 motion-reduce:md:pt-10"
     >
       <h2 id={HEADING_ID} className="sr-only">
         At a glance
@@ -46,7 +47,7 @@ const Highlights: FC = (): ReactElement => {
         onClick={() => setPaused((isPaused) => !isPaused)}
         aria-label={paused ? "Play scrolling text" : "Pause scrolling text"}
         title={paused ? "Play" : "Pause"}
-        className="absolute right-3 top-3 z-10 inline-flex size-9 items-center justify-center rounded-full text-slate-500 transition-colors hover:bg-slate-200/70 hover:text-slate-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-700 md:right-5 md:top-4 motion-reduce:hidden"
+        className="absolute right-3 top-3 z-10 inline-flex size-9 items-center justify-center rounded-full text-ink-muted transition-colors hover:bg-line/70 hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent md:right-5 md:top-4 motion-reduce:hidden"
       >
         {paused ? (
           <svg aria-hidden viewBox="0 0 16 16" className="size-3 translate-x-px fill-current">
@@ -69,7 +70,7 @@ const Highlights: FC = (): ReactElement => {
             key={statement}
             className="flex items-center gap-x-6 font-poppinsBold text-4xl uppercase leading-tight tracking-tight md:gap-x-10 md:text-7xl motion-reduce:text-3xl motion-reduce:md:text-5xl"
           >
-            <span className={index % 2 === 1 ? OUTLINED : "text-slate-900"}>{statement}</span>
+            <span className={index % 2 === 1 ? OUTLINED : "text-ink"}>{statement}</span>
             <span aria-hidden className="text-2xl text-brignt-orange md:text-4xl">
               ✦
             </span>

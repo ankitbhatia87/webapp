@@ -15,7 +15,7 @@ import { DetailsPanelProps } from "./interface";
 const DetailsPanel: FC<DetailsPanelProps> = ({ highlights, activeIndex }: DetailsPanelProps): ReactElement => (
   <div
     aria-hidden
-    className="sticky top-[var(--work-head)] flex min-h-[min(37.5rem,calc(100dvh-var(--work-head)-1rem))] flex-col justify-between gap-5 rounded-2xl border border-slate-200 bg-white px-8 py-7 shadow-sm"
+    className="sticky top-[var(--work-head)] flex min-h-[min(37.5rem,calc(100dvh-var(--work-head)-1rem))] flex-col justify-between gap-5 rounded-2xl border border-line bg-surface px-8 py-7 shadow-sm"
   >
     <div className="grid grow">
       {highlights.map((highlight, index) => (
@@ -27,17 +27,17 @@ const DetailsPanel: FC<DetailsPanelProps> = ({ highlights, activeIndex }: Detail
       ))}
     </div>
 
-    <div className="flex items-center justify-between gap-6 border-t border-slate-200 pt-5">
+    <div className="flex items-center justify-between gap-6 border-t border-line pt-5">
       <div className="flex grow gap-2">
         {highlights.map((highlight, index) => (
           <span
             key={highlight.company}
-            className={`h-1 grow rounded-full transition-colors duration-500 motion-reduce:transition-none ${index <= activeIndex ? "bg-gradient-to-r from-brignt-orange to-amber-600" : "bg-slate-200"}`}
+            className={`h-1 grow rounded-full transition-colors duration-500 motion-reduce:transition-none ${index <= activeIndex ? "bg-gradient-to-r from-brignt-orange to-amber-600" : "bg-line"}`}
           />
         ))}
       </div>
-      <span className="font-mono text-sm text-slate-500">
-        <span className="text-slate-900">{formatIndex(activeIndex + 1)}</span> / {formatIndex(highlights.length)}
+      <span className="font-mono text-sm text-ink-muted">
+        <span className="text-ink">{formatIndex(activeIndex + 1)}</span> / {formatIndex(highlights.length)}
       </span>
     </div>
   </div>

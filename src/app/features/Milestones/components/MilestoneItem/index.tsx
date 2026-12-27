@@ -40,7 +40,7 @@ const MilestoneItem: FC<MilestoneItemProps> = ({ milestone, side, index }: Miles
   const content = (
     <>
       <p className="pb-2 font-display font-semibold text-2xl leading-none md:text-3xl">
-        {isCareer ? <GradientText>{years}</GradientText> : <span className="text-slate-500">{years}</span>}
+        {isCareer ? <GradientText>{years}</GradientText> : <span className="text-ink-muted">{years}</span>}
       </p>
       <Heading variant={HeadingVariant.Title} as="h3" className="pb-2">
         {title}
@@ -64,16 +64,16 @@ const MilestoneItem: FC<MilestoneItemProps> = ({ milestone, side, index }: Miles
       <Reveal distance={60} amount={0.25} className="relative pl-12 md:pl-0">
         <span
           aria-hidden
-          className={`absolute left-4 top-7 size-4 -translate-x-1/2 rounded-full ring-4 ring-slate-100 ${
+          className={`absolute left-4 top-7 size-4 -translate-x-1/2 rounded-full ring-4 ring-page-muted ${
             isLeft ? "md:left-auto md:-right-8 md:translate-x-1/2" : "md:-left-8"
-          } ${isCareer ? "bg-gradient-to-br from-brignt-orange to-amber-600" : "border-2 border-slate-300 bg-white"}`}
+          } ${isCareer ? "bg-gradient-to-br from-brignt-orange to-amber-600" : "border-2 border-line-strong bg-surface"}`}
         />
         {isCareer ? (
           <Card variant={CardVariant.Outlined} className="p-6">
             {content}
           </Card>
         ) : (
-          <div className="rounded-2xl border border-dashed border-slate-300 bg-slate-50 p-6">{content}</div>
+          <div className="rounded-2xl border border-dashed border-line-strong bg-page-subtle p-6">{content}</div>
         )}
       </Reveal>
     </li>

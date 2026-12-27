@@ -8,11 +8,11 @@ import { CardProps } from "./interface";
 // Outlined limits its CSS transition to border and shadow: a transition on
 // transform or opacity would fight Framer Motion animations (see Reveal).
 const VARIANT_CLASSES: Record<CardVariant, string> = {
-  [CardVariant.Elevated]: "bg-white rounded-xl shadow-lg border-solid border border-slate-300",
+  [CardVariant.Elevated]: "bg-surface rounded-xl shadow-lg border-solid border border-line-strong",
   [CardVariant.Outlined]:
-    "rounded-2xl border border-slate-200 bg-white shadow-sm transition-[border-color,box-shadow] duration-300 hover:border-orange-300 hover:shadow-md",
+    "rounded-2xl border border-line bg-surface shadow-sm transition-[border-color,box-shadow] duration-300 hover:border-accent-line-strong hover:shadow-md",
   [CardVariant.Glass]:
-    "rounded-xl border border-slate-300 bg-white/75 shadow-xl shadow-slate-900/10 backdrop-blur-md"
+    "rounded-xl border border-line-strong bg-glass shadow-xl shadow-slate-900/10 backdrop-blur-md"
 };
 
 const Card: FC<CardProps> = (props): ReactElement => {

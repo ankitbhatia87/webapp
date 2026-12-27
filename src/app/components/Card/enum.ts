@@ -1,8 +1,8 @@
 export enum CardVariant {
-  /** White card with a strong shadow (the original V1 card). */
+  /** Surface-coloured card with a strong shadow (the original V1 card). */
   Elevated = "elevated",
-  /** White card with a light border and soft shadow; orange border on hover. For light sections. */
+  /** Surface-coloured card with a light border and soft shadow; orange border on hover. The default for sections. */
   Outlined = "outlined",
-  /** Light frosted panel (75% white, blurred) for floating over photos on light backgrounds. Over a dark part of a photo the fill greys, so keep its small text at slate-600 or darker. */
+  /** Frosted panel (blurred `glass` fill: 75% white in light, 85% surface in dark) for floating over photos. The photo shows through, so keep its small text at `ink-body` or stronger. */
   Glass = "glass"
 }

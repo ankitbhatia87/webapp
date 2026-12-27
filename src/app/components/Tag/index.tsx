@@ -3,8 +3,8 @@ import { TagSize, TagTone } from "./enum";
 import { TagProps } from "./interface";
 
 const TONE_CLASSES: Record<TagTone, string> = {
-  [TagTone.Accent]: "border-orange-200 bg-orange-50 text-orange-700",
-  [TagTone.Neutral]: "border-slate-200 bg-slate-50 text-slate-600"
+  [TagTone.Accent]: "border-accent-line bg-accent-soft text-accent",
+  [TagTone.Neutral]: "border-line bg-page-subtle text-ink-body"
 };
 
 const SIZE_CLASSES: Record<TagSize, string> = {
@@ -12,7 +12,7 @@ const SIZE_CLASSES: Record<TagSize, string> = {
   [TagSize.Large]: "px-4 py-2 text-sm md:px-5 md:text-base"
 };
 
-/** Small rounded label, e.g. a skill or keyword. Both tones meet WCAG AA for small text. */
+/** Small rounded label, e.g. a skill or keyword. Both tones meet WCAG AA for small text in both themes. */
 const Tag: FC<TagProps> = ({
   children,
   tone = TagTone.Accent,

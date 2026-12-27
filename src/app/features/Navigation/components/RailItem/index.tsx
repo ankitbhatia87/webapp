@@ -2,10 +2,10 @@ import { FC, ReactElement } from "react";
 import Link from "next/link";
 import { RailItemProps } from "./interface";
 
-/** The round button: white at rest, orange when active or hovered. */
+/** The round button: surface-coloured at rest, orange when active or hovered. */
 const CIRCLE_BASE =
   "relative z-10 flex size-11 items-center justify-center rounded-full transition-colors duration-300 group-hover:bg-orange-400 group-hover:text-slate-950 group-focus-visible:bg-orange-400 group-focus-visible:text-slate-950";
-const CIRCLE_IDLE = "bg-white text-slate-600 shadow-md ring-1 ring-slate-200";
+const CIRCLE_IDLE = "bg-surface text-ink-body shadow-md ring-1 ring-line";
 const CIRCLE_ACTIVE = "bg-orange-400 text-slate-950 shadow-md ring-1 ring-orange-400";
 
 /**
@@ -31,7 +31,7 @@ const RailItem: FC<RailItemProps> = ({ item, active = false, current = "location
     </>
   );
   const linkClasses =
-    "group relative flex rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-700";
+    "group relative flex rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
 
   return (
     <li>
