@@ -20,3 +20,10 @@ export interface NavigationState {
   /** The item to highlight: the section in view, or the current page. */
   activeId: string | null;
 }
+
+/** How one theme choice appears in the theme toggle. */
+export interface ThemeOption {
+  label: string;
+  /** Decorative icon (`aria-hidden`). */
+  icon: ReactElement;
+}

@@ -4,6 +4,8 @@ import { FC, ReactElement, useEffect, useRef } from "react";
 import Link from "next/link";
 import ButtonLink from "@/app/components/ButtonLink";
 import useMediaQuery from "@/app/hooks/useMediaQuery";
+import ThemeToggle from "../ThemeToggle";
+import { ThemeToggleVariant } from "../ThemeToggle/enum";
 import { CLOSE_ICON, CV_LINK_ID, MENU_ICON, PHOTOGRAPHY_ITEM } from "../../data";
 import { MobileMenuProps } from "./interface";
 
@@ -20,7 +22,9 @@ const FOCUS_RING = "focus-visible:outline-2 focus-visible:outline-offset-2 focus
  * full-screen menu that slides in from the left.
  *
  * The menu is a native modal `<dialog>`, so the browser traps focus inside
- * it, closes it on Escape and returns focus to the menu button. Picking an
+ * it, closes it on Escape and returns focus to the menu button. The theme
+ * toggle sits beside the close button, with its theme name always visible
+ * because touch has no hover pill. Picking an
  * item closes it before the page scrolls to the section. If the window grows
  * to desktop width while it's open it closes, because the rail takes over.
  */
@@ -56,10 +60,13 @@ const MobileMenu: FC<MobileMenuProps> = ({ items, links, activeId }: MobileMenuP
       >
         <div className="flex items-center justify-between px-6 py-4">
           <p className="font-display text-2xl font-semibold">Menu</p>
-          <button type="button" onClick={close} className={`size-12 ${ROUND_BUTTON}`}>
-            {CLOSE_ICON}
-            <span className="sr-only">Close menu</span>
-          </button>
+          <div className="flex items-center gap-3">
+            <ThemeToggle variant={ThemeToggleVariant.Menu} />
+            <button type="button" onClick={close} className={`size-12 ${ROUND_BUTTON}`}>
+              {CLOSE_ICON}
+              <span className="sr-only">Close menu</span>
+            </button>
+          </div>
         </div>
 
         <nav aria-label="Main" className="flex-1 overflow-y-auto px-4">

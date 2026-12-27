@@ -4,6 +4,7 @@ import { Geist, Geist_Mono, Outfit } from "next/font/google";
 import "./globals.css";
 import AuthProvider from "./components/AuthProvider";
 import V1Chrome from "./components/V1Chrome";
+import { THEME_SCRIPT } from "./utils/theme";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -67,7 +68,13 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" data-scroll-behavior="smooth">
+    // The head script sets data-theme on <html> before React hydrates, so
+    // React must accept that attribute rather than flag a mismatch.
+    <html lang="en" data-scroll-behavior="smooth" suppressHydrationWarning>
+      <head>
+        {/* Applies a saved theme before first paint (no flash). See utils/theme.ts. */}
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+      </head>
       <body
         className={`${geistSans.variable} ${geistMono.variable} ${outfit.variable} antialiased`}
       >
