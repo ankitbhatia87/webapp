@@ -1,6 +1,7 @@
 import { ReactElement, ReactNode } from "react";
 import { AdobeStockLogo, InstagramLogo, LinkedInLogo } from "@/app/components/Icons";
-import { NavItem } from "./interface";
+import { ThemeChoice } from "@/app/utils/theme";
+import { NavItem, ThemeOption } from "./interface";
 
 /** A 20px line icon drawn in the current text colour. Decorative. */
 const lineIcon = (paths: ReactNode): ReactElement => (
@@ -21,6 +22,34 @@ const lineIcon = (paths: ReactNode): ReactElement => (
 export const MENU_ICON = lineIcon(<path d="M4 7h16M4 12h16M4 17h16" />);
 export const CLOSE_ICON = lineIcon(<path d="M6 6l12 12M18 6 6 18" />);
 export const DOWNLOAD_ICON = lineIcon(<path d="M12 4v11M7 10l5 5 5-5M5 20h14" />);
+
+/** How each theme choice is labelled and drawn in the theme toggle. */
+export const THEME_OPTIONS: Record<ThemeChoice, ThemeOption> = {
+  [ThemeChoice.System]: {
+    label: "System",
+    icon: lineIcon(<path d="M5 4h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM8 20h8M12 16v4" />)
+  },
+  [ThemeChoice.Light]: {
+    label: "Light",
+    icon: lineIcon(
+      <>
+        <circle cx="12" cy="12" r="4" />
+        <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
+      </>
+    )
+  },
+  [ThemeChoice.Dark]: {
+    label: "Dark",
+    icon: lineIcon(<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" />)
+  }
+};
+
+/** The toggle steps System → Light → Dark → System. */
+export const NEXT_THEME: Record<ThemeChoice, ThemeChoice> = {
+  [ThemeChoice.System]: ThemeChoice.Light,
+  [ThemeChoice.Light]: ThemeChoice.Dark,
+  [ThemeChoice.Dark]: ThemeChoice.System
+};
 
 /** Paths that show the home page; section links on them stay on the page. */
 export const HOME_PATHS = ["/", "/v1"];

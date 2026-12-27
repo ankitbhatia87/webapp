@@ -8,10 +8,16 @@
 /*
  * V1 colour themes. Components use the semantic colours in @theme below
  * (bg-page, text-ink, border-line, text-accent, ...), never fixed light or
- * dark shades, so one set of classes serves both themes. The light values
- * are the slate/orange shades V1 was designed with; the dark values follow
- * the visitor's system setting. Every text pairing meets WCAG AA in both.
- * The --theme- prefix keeps these clear of V2's own --surface, --text, ...
+ * dark shades, so one set of classes serves both themes. Every text pairing
+ * meets WCAG AA in both. The --theme- prefix keeps these clear of V2's own
+ * --surface, --text, ...
+ *
+ * Each token is light-dark(light, dark): the browser picks a value from the
+ * page's color-scheme, set further down. By default that follows the
+ * visitor's system setting; the theme toggle pins it with data-theme on
+ * <html> (see utils/theme.ts). Light values are the slate/orange shades V1
+ * was designed with; dark values are black and neutral greys (no blue tint),
+ * lightening from page to surface.
  *
  * Colours that are the same in both themes stay as plain classes: the
  * orange-400 buttons with slate-950 labels, the brand gradient, and the
@@ -19,59 +25,33 @@
  */
 :root {
   /* Section backgrounds, alternated so neighbouring sections separate. */
-  --theme-page: #ffffff; /* white */
-  --theme-page-subtle: var(--color-slate-50);
-  --theme-page-muted: var(--color-slate-100);
+  --theme-page: light-dark(#ffffff, #000000);
+  --theme-page-subtle: light-dark(var(--color-slate-50), var(--color-neutral-950));
+  --theme-page-muted: light-dark(var(--color-slate-100), #111111);
   /* Cards and panels, plus the neutral fill for chips and hover states. */
-  --theme-surface: #ffffff; /* white */
-  --theme-chip: var(--color-slate-100);
-  --theme-glass: rgb(255 255 255 / 0.75); /* frosted card over a photo */
-  --theme-shadow: rgb(15 23 42 / 0.18); /* slate-900 */
+  --theme-surface: light-dark(#ffffff, var(--color-neutral-900));
+  --theme-chip: light-dark(var(--color-slate-100), var(--color-neutral-800));
+  /* Frosted card over a photo; denser in dark, so text holds over a light photo. */
+  --theme-glass: light-dark(rgb(255 255 255 / 0.75), rgb(23 23 23 / 0.85));
+  --theme-shadow: light-dark(rgb(15 23 42 / 0.18), rgb(0 0 0 / 0.6));
   /* Text, strongest to faintest. Faint is for decoration only. */
-  --theme-ink: var(--color-slate-900);
-  --theme-ink-secondary: var(--color-slate-700);
-  --theme-ink-body: var(--color-slate-600);
-  --theme-ink-muted: var(--color-slate-500);
-  --theme-ink-faint: var(--color-slate-400);
+  --theme-ink: light-dark(var(--color-slate-900), var(--color-neutral-100));
+  --theme-ink-secondary: light-dark(var(--color-slate-700), var(--color-neutral-200));
+  --theme-ink-body: light-dark(var(--color-slate-600), var(--color-neutral-300));
+  --theme-ink-muted: light-dark(var(--color-slate-500), var(--color-neutral-400));
+  --theme-ink-faint: light-dark(var(--color-slate-400), var(--color-neutral-500));
   /* Borders and rules. */
-  --theme-line: var(--color-slate-200);
-  --theme-line-strong: var(--color-slate-300);
+  --theme-line: light-dark(var(--color-slate-200), var(--color-neutral-800));
+  --theme-line-strong: light-dark(var(--color-slate-300), var(--color-neutral-700));
   /* Orange for small text and focus rings, and its soft fills and borders. */
-  --theme-accent: var(--color-orange-700);
-  --theme-accent-soft: var(--color-orange-50);
-  --theme-accent-tint: var(--color-orange-100);
-  --theme-accent-line: var(--color-orange-200);
-  --theme-accent-line-strong: var(--color-orange-300);
+  --theme-accent: light-dark(var(--color-orange-700), var(--color-orange-400));
+  --theme-accent-soft: light-dark(var(--color-orange-50), color-mix(in oklab, var(--color-orange-400) 12%, transparent));
+  --theme-accent-tint: light-dark(var(--color-orange-100), color-mix(in oklab, var(--color-orange-400) 20%, transparent));
+  --theme-accent-line: light-dark(var(--color-orange-200), color-mix(in oklab, var(--color-orange-400) 30%, transparent));
+  --theme-accent-line-strong: light-dark(var(--color-orange-300), color-mix(in oklab, var(--color-orange-400) 55%, transparent));
   /* Code highlighting and good results. */
-  --theme-accent-gold: var(--color-amber-700);
-  --theme-success: var(--color-green-700);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    /* Black and neutral greys (no blue tint), lightening from page to surface. */
-    --theme-page: #000000; /* black */
-    --theme-page-subtle: var(--color-neutral-950);
-    --theme-page-muted: #111111;
-    --theme-surface: var(--color-neutral-900);
-    --theme-chip: var(--color-neutral-800);
-    --theme-glass: rgb(23 23 23 / 0.85); /* surface; denser, so text holds over a light photo */
-    --theme-shadow: rgb(0 0 0 / 0.6);
-    --theme-ink: var(--color-neutral-100);
-    --theme-ink-secondary: var(--color-neutral-200);
-    --theme-ink-body: var(--color-neutral-300);
-    --theme-ink-muted: var(--color-neutral-400);
-    --theme-ink-faint: var(--color-neutral-500);
-    --theme-line: var(--color-neutral-800);
-    --theme-line-strong: var(--color-neutral-700);
-    --theme-accent: var(--color-orange-400);
-    --theme-accent-soft: color-mix(in oklab, var(--color-orange-400) 12%, transparent);
-    --theme-accent-tint: color-mix(in oklab, var(--color-orange-400) 20%, transparent);
-    --theme-accent-line: color-mix(in oklab, var(--color-orange-400) 30%, transparent);
-    --theme-accent-line-strong: color-mix(in oklab, var(--color-orange-400) 55%, transparent);
-    --theme-accent-gold: var(--color-amber-400);
-    --theme-success: var(--color-green-400);
-  }
+  --theme-accent-gold: light-dark(var(--color-amber-700), var(--color-amber-400));
+  --theme-success: light-dark(var(--color-green-700), var(--color-green-400));
 }
 
 @theme inline {
@@ -209,11 +189,20 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* V1 pages (main#pages) take the theme's page colours, and native parts
-   (scrollbars, form controls) follow the system theme too. Scoped so V2,
-   which styles its own body, is untouched. */
+/* V1 pages (main#pages) take the theme's page colours. color-scheme picks
+   the light-dark() token values and themes native parts (scrollbars, form
+   controls): it follows the system unless the toggle set data-theme.
+   Scoped so V2, which styles its own body, is untouched. */
 html:has(main#pages) {
   color-scheme: light dark;
+}
+
+html[data-theme="light"]:has(main#pages) {
+  color-scheme: light;
+}
+
+html[data-theme="dark"]:has(main#pages) {
+  color-scheme: dark;
 }
 
 body:has(main#pages) {

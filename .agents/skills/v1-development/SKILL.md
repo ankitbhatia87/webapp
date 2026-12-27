@@ -85,7 +85,7 @@ src/app/
 │   └── components/<Sub>/         #   parts used only by this feature
 │       ├── index.tsx
 │       └── interface.ts
-├── hooks/                        # shared hooks, e.g. useMediaQuery (hydration-safe)
+├── hooks/                        # shared hooks, e.g. useMediaQuery, useTheme (hydration-safe)
 └── utils/motion.ts               # motion tokens (EASE_OUT)
 ```
 
@@ -110,7 +110,7 @@ src/app/
 
 ## 4. Visual design
 
-- **Light and dark themes (ABP-13).** V1 follows the visitor's system theme (`prefers-color-scheme`). Colour with the theme tokens in `globals.css` (`:root` holds the light and dark values, `@theme` exposes them), never with fixed light or dark shades, so one set of classes works in both themes:
+- **Light and dark themes (ABP-13, ABP-34).** V1 follows the visitor's system theme (`prefers-color-scheme`) unless they pick Light or Dark with the theme toggle in the rail or mobile menu, which pins `data-theme` on `<html>` and remembers it (`utils/theme.ts`, `hooks/useTheme`; a head script in the root layout applies it before first paint). Colour with the theme tokens in `globals.css` (each a `light-dark(light, dark)` value in `:root`, exposed by `@theme`), never with fixed light or dark shades, so one set of classes works in both themes:
   - Section backgrounds: alternate `bg-page`, `bg-page-subtle` and `bg-page-muted` so neighbouring sections separate.
   - Cards and panels: `bg-surface`; chips and hover fills: `bg-chip`; frosted over photos: `bg-glass`.
   - Text: `text-ink` for headings, `text-ink-body` for body, `text-ink-muted` for muted, `text-ink-secondary` between ink and body, `text-ink-faint` for decoration only.
@@ -118,7 +118,7 @@ src/app/
   - Orange: `text-accent` for small orange text and focus rings; `bg-accent-soft`, `bg-accent-tint`, `border-accent-line`, `border-accent-line-strong` for soft fills and borders. Code syntax and good results: `text-accent-gold`, `text-success`.
   - Colours that don't change between themes stay as plain classes: the orange-400 buttons with slate-950 labels, the brand gradient (`from-brignt-orange to-amber-600`), and the photography page, Lightbox and footer, which are dark by design.
   - New colour need? Add a token with a light and a dark value (check both for contrast) rather than a one-off shade.
-  - Check every change in both themes (emulate `prefers-color-scheme`). The banner (dotted texture, frosted floating cards) follows the theme; ask before changing its look.
+  - Check every change in both themes (emulate `prefers-color-scheme`, or use the toggle). The banner (dotted texture, frosted floating cards) follows the theme; ask before changing its look.
 - **Section shell:** `px-6 py-16 lg:px-32 lg:py-24`, with content in `mx-auto max-w-7xl` (or `max-w-5xl` for narrow, reading-heavy content), opened by `SectionHeader`. See `references/templates.md`.
 - **Typography comes from atoms.** Don't use raw font classes. `Heading` Display (Outfit, `font-display`) titles sections and `Heading` Title (Poppins Medium) titles cards. `Text` Lead and Body set paragraphs, and `Eyebrow` sets labels.
 - **Brand colours:** `brignt-orange` (#f83600; the misspelling *is* the token name, so use it as spelled), `bright-yellow` (#facc22) and `custom-orange` (#FF9900), defined in `globals.css` `@theme`.
@@ -220,6 +220,6 @@ Finish with `references/checklist.md`.
 ## 10. Ask first, or leave alone
 
 - **ABP-14 design-system next steps are parked:** colour tokens, a `cn()` helper, a barrel export, a component catalogue page and visual-regression tests. Keep building from the existing atoms, but don't start these unless the user asks.
-- A manual theme toggle (ABP-13 follows the system theme only), restyling the banner, any V2 change, new dependencies, deploys, merging PRs.
+- Restyling the banner, any V2 change, new dependencies, deploys, merging PRs.
 
 When you finish, suggest improvements you noticed but did not make. The owner welcomes them, and they can become new tickets in the `<KEY>` project.
